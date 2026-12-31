@@ -1,11 +1,15 @@
-<!-- 
-SYNC IMPACT REPORT
+<!--
+SYNC IMPACT REPORT (review aid; remove before committing)
 ==================
-Version Change: 0.0.0 → 1.0.0 (MAJOR - Initial constitution with core principles and ADR governance)
-Modified Principles: None (initial)
-Added Sections: Core Principles, Architecture Decision Records, Security & Testing, Governance
-Removed Sections: None
-TODO Items: None
+Version change: 1.1.0 -> 2.0.0 (MAJOR: removes a mandatory practice)
+Current practice: Principle I required user approval of the test specification before coding.
+Change: that approval is no longer required. Tests first, failing tests first and full test
+  coverage of changes all still apply.
+Rationale: requested by the Product Owner (Chris Lewis) on 2026-12-31 to speed up the build.
+Modified principles: I. Test-Driven Development (title unchanged)
+Added sections: None
+Removed sections: None
+Follow-up TODOs: The document is still titled for GGB AI Factory, not this project.
 -->
 
 # GGB AI Factory Constitution
@@ -14,8 +18,8 @@ TODO Items: None
 
 ### I. Test-Driven Development (NON-NEGOTIABLE)
 
-MUST follow Red-Green-Refactor: write tests first, obtain user approval of test spec,
-verify tests fail initially, then implement code. All new features, fixes, and architectural
+MUST follow Red-Green-Refactor: write tests first, verify tests fail initially, then implement
+code. User approval of the test specification is not required. All new features, fixes, and architectural
 changes require test coverage. Integration tests are mandatory for cross-service communication,
 API contracts, and shared schemas.
 
@@ -179,4 +183,4 @@ require:
 - Deviations from constitution MUST be explicitly justified in PR comments or ADR
 - Periodic review (suggested annually) to assess effectiveness and update guidance
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-07
+**Version**: 2.0.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-31

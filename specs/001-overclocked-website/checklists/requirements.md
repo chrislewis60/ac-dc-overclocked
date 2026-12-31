@@ -32,4 +32,4 @@
 ## Notes
 
 - This is the author's self-check, not a product owner approval.
-- Six open questions (Q-01 to Q-06) remain in the spec. None blocks local development. Q-06 must be answered before the test specification is approved.
+- Five open questions (Q-01 to Q-05) remain in the spec. None blocks local development.

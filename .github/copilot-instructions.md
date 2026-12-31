@@ -21,7 +21,7 @@
 ## Working practices
 
 - Follow the [project constitution](../.specify/memory/constitution.md), including test-first
-  development, approval of the test specification, initially failing tests, security review
+  development, initially failing tests, security review
   and ADR requirements. Do not claim an approval or check has happened without evidence.
 - Make focused changes that preserve behaviour outside the request. Reuse existing patterns
   and dependencies; update affected contracts, configuration and documentation when behaviour

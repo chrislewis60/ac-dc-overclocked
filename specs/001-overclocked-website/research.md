@@ -81,4 +81,4 @@ Checked on 2026-12-31. Package versions are the latest published on npm that day
 ## R-11 Images
 
 - **Decision**: A build script uses `sharp` to make several AVIF and WebP sizes. Originals stay in `assets/images`.
-- **Rationale**: Originals are about 1.5 MB each, which would miss the proposed loading target on mobile.
+- **Rationale**: Originals are about 1.5 MB each, which would miss the agreed loading target on mobile.

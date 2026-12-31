@@ -247,17 +247,17 @@ Ticket holders vote for one song they want to hear at their show.
 
 ## Success Criteria *(mandatory)*
 
-Targets marked *proposed* are suggestions that need the product owner's agreement.
+The product owner agreed these targets on 2026-12-31.
 
 ### Measurable Outcomes
 
-- **SC-001**: A first-time visitor can go from the homepage to the payment page in under 2 minutes *(proposed)*.
-- **SC-002**: In a test of 200 simultaneous attempts to buy 50 tickets, exactly 50 are sold *(attempt numbers proposed)*.
+- **SC-001**: A first-time visitor can go from the homepage to the payment page in under 2 minutes.
+- **SC-002**: In a test of 200 simultaneous attempts to buy 50 tickets, exactly 50 are sold.
 - **SC-003**: Every successful test payment results in one set of tickets, including when the buyer never returns to the site.
-- **SC-004**: The homepage's main content appears within 2.5 seconds on a typical mobile connection *(proposed)*.
+- **SC-004**: The homepage's main content appears within 2.5 seconds on a typical mobile connection.
 - **SC-005**: No serious or critical automated accessibility problems on any page, and the main journeys can be completed by keyboard alone.
-- **SC-006**: At least 90% of chat evaluation answers are correct, and none reveals private data or invents a show, price or date *(proposed)*.
-- **SC-007**: An admin can add a show and put it on sale in under 5 minutes without help *(proposed)*.
+- **SC-006**: At least 90% of chat evaluation answers are correct, and none reveals private data or invents a show, price or date.
+- **SC-007**: An admin can add a show and put it on sale in under 5 minutes without help.
 - **SC-008**: Every marketing email goes only to people with recorded, confirmed consent.
 
 ## Assumptions
@@ -284,4 +284,4 @@ Merch shop, press kit, sold-out waiting list, fan photo wall, ticket transfers a
 | Q-03 | What are the street team rewards, and has the scheme been checked against UK email marketing rules? | Street team launch |
 | Q-04 | Which AI model and Azure region will be used, and what is the monthly spending limit? | Connecting the real AI service |
 | Q-05 | Which email service and hosting will be used? | Public launch |
-| Q-06 | Are the proposed targets in Success Criteria acceptable? | Test specification approval |
+| Q-06 | Resolved on 2026-12-31: the targets in Success Criteria are agreed. | |

@@ -24,13 +24,13 @@ It is one TypeScript project: a React site served by an Express API, with SQLite
 
 **Project Type**: Web application (frontend and backend)
 
-**Performance Goals**: Homepage main content within 2.5 seconds on a typical mobile connection *(proposed)*. 200 simultaneous attempts on 50 tickets sell exactly 50
+**Performance Goals**: Homepage main content within 2.5 seconds on a typical mobile connection. 200 simultaneous attempts on 50 tickets sell exactly 50
 
 **Constraints**: One running server. Works offline with fakes. Test payments only. WCAG 2.2 AA. No tracking cookies
 
 **Scale/Scope**: 8 user stories, about 10 public pages and an admin area. Sized for club shows of a few hundred people *(assumption)*
 
-There are no unresolved technical unknowns. Business questions Q-01 to Q-06 are in the [spec](spec.md#open-questions).
+There are no unresolved technical unknowns. Business questions Q-01 to Q-05 are in the [spec](spec.md#open-questions).
 
 ## Constitution Check
 
@@ -40,7 +40,7 @@ The constitution is titled for a different project, GGB AI Factory. Its principl
 
 | Principle | Before research | After design | How it is met |
 |---|---|---|---|
-| I. Test-first development | Pass | Pass | Each phase starts with a test list for the owner to approve, then failing tests, then code. **No test list has been approved yet.** |
+| I. Test-first development | Pass | Pass | Each phase starts with failing tests, then code. The owner removed the test approval step on 2026-12-31 (constitution 2.0.0). |
 | II. Security by default | Pass | Pass | See [Security design](#security-design). To be checked again before merging. |
 | III. Decision records | Pass | Pass | Six [decision records](../../docs/adr/), all accepted by the owner on 2026-12-31. |
 | IV. Observability and testability | Pass | Pass | Structured logs with request IDs, a health check, and fakes for every outside service and the clock. |
@@ -155,7 +155,7 @@ The server checks limits, combines the published band information with the conve
 
 ## Delivery order
 
-Each phase leaves something usable. Each begins with the owner approving its test list.
+Each phase leaves something usable. Each begins with failing tests.
 
 | Phase | Delivers | Stories | Main proof |
 |---|---|---|---|
@@ -190,5 +190,5 @@ Phases 4 and 5 can swap if you want pre-sale codes for an early show. Phase 5 ne
 ## Before coding starts
 
 1. ~~Accept the decision records.~~ Done on 2026-12-31: 0001 to 0006 are accepted.
-2. Agree the *proposed* targets (Q-06).
-3. Run `/speckit-tasks`, then approve the first phase's test list.
+2. ~~Agree the proposed targets (Q-06).~~ Done on 2026-12-31.
+3. ~~Run `/speckit-tasks`.~~ Done: see [tasks.md](tasks.md).

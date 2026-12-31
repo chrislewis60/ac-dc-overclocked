@@ -11,7 +11,7 @@ A few band members need admin access. Fans need to reach their tickets and prefe
 
 **Admins** are created from the command line and sign in with an email and password. Passwords are hashed with `scrypt`. Sessions are stored on the server and identified by a secure, HTTP-only, same-site cookie. State-changing requests must also come from the site's own address.
 
-**Fans** use emailed links containing a token signed with a server secret. Each token names one purpose and one record. The token comes after `#`, so browsers do not include it in requests or referrers. Confirmation links expire after 7 days *(proposed)*. Ticket and unsubscribe links last as long as they are needed.
+**Fans** use emailed links containing a token signed with a server secret. Each token names one purpose and one record. The token comes after `#`, so browsers do not include it in requests or referrers. Confirmation links expire after 7 days. Ticket and unsubscribe links last as long as they are needed.
 
 **Local exception**: in development only, the admin cookie is not marked secure and uses a different name, so door check-in can be tried from a phone over plain HTTP on the home network. The app must refuse to use this setting in production.
 

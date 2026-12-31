@@ -151,7 +151,7 @@ A vote is accepted only if the ticket is not void, voting is open for its show a
 | Table | Fields | Notes |
 |---|---|---|
 | admins | id, email_key, password_hash, disabled_at | Created from the command line. No public sign-up. |
-| admin_sessions | token_hash, admin_id, created_at, last_seen_at, expires_at | Ends after 30 minutes idle or 12 hours *(proposed)* |
+| admin_sessions | token_hash, admin_id, created_at, last_seen_at, expires_at | Ends after 30 minutes idle or 12 hours |
 | audit_log | id, admin_id, action, entity_type, entity_id, at | Append-only. Holds identifiers, not personal data. |
 | email_queue | id, template, entity_id, recipient, status, attempts, next_attempt_at, last_error | **Personal**. Content is created when sending, so tokens are not stored. |
 | chat_usage | id, at, model, prompt_version, input_tokens, output_tokens, duration_ms, outcome | Never holds message text or visitor identity. |
