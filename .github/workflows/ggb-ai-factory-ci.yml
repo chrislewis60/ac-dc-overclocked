@@ -1,0 +1,25 @@
+name: GGB AI Factory CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Restore
+        run: dotnet restore GgbAiFactory.sln
+      - name: Build
+        run: dotnet build GgbAiFactory.sln --no-restore
+      - name: Test
+        run: dotnet test GgbAiFactory.sln --no-build --no-restore
