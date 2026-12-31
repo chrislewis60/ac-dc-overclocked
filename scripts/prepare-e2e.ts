@@ -1,18 +1,20 @@
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { randomUUID } from 'node:crypto';
 import Database from 'better-sqlite3';
 import { hashPassword } from '../apps/api/src/admin/passwords.js';
 import { runMigrations } from '../apps/api/src/db/migrate.js';
+import { cleanupE2e } from './cleanup-e2e.js';
 
 const dataDirectory = resolve('.data');
-const databasePath = resolve(dataDirectory, 'e2e.sqlite');
+const databaseName = `e2e-${randomUUID()}.sqlite`;
+const databasePath = resolve(dataDirectory, databaseName);
+const databasePointer = resolve(dataDirectory, 'e2e-current');
 const adminEmail = 'e2e-admin@example.test';
 const adminPassword = 'e2e-only-password-not-used-outside-tests';
 
 mkdirSync(dataDirectory, { recursive: true });
-for (const path of [databasePath, `${databasePath}-shm`, `${databasePath}-wal`]) {
-  rmSync(path, { force: true });
-}
+cleanupE2e();
 
 const database = new Database(databasePath);
 try {
@@ -27,3 +29,4 @@ try {
 } finally {
   database.close();
 }
+writeFileSync(databasePointer, databaseName, { encoding: 'utf8', flag: 'wx' });

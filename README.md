@@ -1,6 +1,6 @@
 # Overclocked band website
 
-A website for the band Overclocked, where fans join the mailing list, buy tickets and chat with an AI, and the band runs it all.
+A local prototype for the band Overclocked, with a public homepage, mailing list and admin tools.
 
 ## Contents
 
@@ -19,131 +19,163 @@ A website for the band Overclocked, where fans join the mailing list, buy ticket
 
 ## Overview
 
-Overclocked is a new band. The site introduces the band, builds a mailing list the band owns, sells tickets for shows and answers fan questions. Band members sign in to a private admin area to manage shows, ticket types, albums and band facts, see sales and subscribers, and admit ticket holders at the door.
+This repository contains an in-development website for Overclocked. Fans can explore the band's
+sample story, albums and tour dates, and join the mailing list. Confirmation and unsubscribe
+messages are written to a local outbox rather than sent through an email provider.
 
-The visual design is mock-up 9A, [Blackout](mockups/blackout.html). Payments run in Stripe test mode, so no money is taken. The AI chat answers from published band facts only and cannot see personal data or change anything.
+Band admins can sign in locally to manage shows, ticket types and albums, view an operational
+summary, and export or delete subscriber data. The current implementation is a prototype using
+synthetic sample content; it is not ready for public or production use. Ticket checkout and
+fulfilment, door check-in, AI chat, and promotional features are not implemented.
 
-**Status:** In development. The specification, plan, decision records and tasks are written; the application code is not yet in the repository.
+**Status:** In development — local prototype.
 
 ## Key Features
 
-- **Homepage**: next show, tour dates, band story and albums in the Blackout design.
-- **Mailing list**: double opt-in sign-up, recorded consent and one-click unsubscribe.
-- **Ticketing**: held tickets, Stripe Checkout payment, emailed tickets with QR codes and no overselling.
-- **Admin area**: manage content, orders and subscribers, export or delete subscriber data, with an audit log.
-- **Door check-in**: scan a ticket once; repeat, wrong-show and refunded tickets are refused with a reason.
-- **AI chat**: an AI assistant answering questions about the band, with limits and an admin off switch.
-- **Pre-sale codes**: early tickets for the mailing list.
-- **City vote**: fans say where they want the band to play next.
-- **Street team**: credit for fans who bring in new confirmed subscribers.
-- **Setlist vote**: one song vote per ticket on the night.
+- **Band homepage**: Blackout design with band information, sample albums and tour dates.
+- **Mailing list**: consent-based sign-up, email confirmation and unsubscribe.
+- **Local email outbox**: inspect generated messages without sending email.
+- **Admin area**: protected local sign-in and management of shows, ticket types and albums.
+- **Subscriber tools**: export active subscribers or delete subscriber data while retaining a
+  keyed suppression record.
+- **Audit and summary**: record admin actions and show operational counts.
 
 ## Architecture
 
-One TypeScript project: a React single-page app served by an Express API, with SQLite storage. Stripe and Azure OpenAI sit behind small interfaces, each with a built-in fake, so the site runs on one machine without accounts or keys.
+The React site calls an Express API. The API stores content, subscriber information, admin
+sessions and queued email references in SQLite; its local email sender writes messages to
+`.data/outbox`. During development, Vite serves the site and proxies API requests. After a web
+build, Express can serve the built frontend.
 
 ```mermaid
 flowchart LR
-  fan[Fan] --> web[React site]
-  admin[Band admin] --> web
+  fan[Fan or admin] --> web[React site]
   web --> api[Express API]
   api --> db[(SQLite)]
-  api --> stripe[Stripe, test mode]
-  api --> ai[Azure OpenAI]
-  api --> mail[Email queue]
+  api --> outbox[Local email outbox]
 ```
 
 | Component | Responsibility | Technology |
 |---|---|---|
-| `apps/web` | Public pages and admin area | React, Vite |
-| `apps/api` | API, page details for search and link previews, background email and payment checks | Express, SQLite (`better-sqlite3`) |
-| `packages/shared` | Validation rules and types used by both | TypeScript, Zod |
+| `apps/web` | Public homepage and admin interface | React, Vite |
+| `apps/api` | Content, mailing-list and admin endpoints; database and email queue | Express, SQLite |
+| `packages/shared` | Shared types and input validation | TypeScript, Zod |
 
-Detail: [implementation plan](specs/001-overclocked-website/plan.md), [data model](specs/001-overclocked-website/data-model.md) and the [decision records](docs/adr/).
+Ticketing and AI integrations in the plan are not available in the current application. See the
+[implementation plan](specs/001-overclocked-website/plan.md) and [architecture decision records](docs/adr/).
 
 ## Prerequisites
 
 | Requirement | Version | Notes |
 |---|---|---|
-| Node.js | 24 | `node --version` |
-| Stripe account | — | Optional. Test mode only, for real test payments |
-| Azure OpenAI resource | — | Optional. Needed only for the real AI chat; this uses paid services |
+| Node.js | 24.x | `node --version` |
+| npm | 11 or later | `npm --version` |
+| Chromium | Current | Required for browser tests; install with `npm exec -- playwright install chromium` if needed |
 
 ## Getting Started
 
-The commands below are the planned set from the [quickstart](specs/001-overclocked-website/quickstart.md). They work once the implementation tasks have created them.
+Run these commands from the repository root:
 
-1. Install and prepare local settings:
+1. Install dependencies and create local settings:
 
    ```powershell
-   npm install
-   Copy-Item .env.example .env
+   npm ci
+   npm run env:init
    ```
 
-2. Create the database, sample data and an admin account:
+   `env:init` creates `.env` with separate random local secrets and refuses to overwrite an
+   existing file.
+
+2. Create the local database, sample content and an admin account:
 
    ```powershell
    npm run db:migrate
    npm run db:seed
-   npm run admin:create -- --email you@example.com
+   npm run admin:create -- --email admin@example.com
    ```
 
-3. Run:
+   Enter the admin password when prompted; the password entry is hidden.
+
+3. Start the site and API:
 
    ```powershell
    npm run dev
    ```
 
-   The site is available at `http://localhost:5173`. Emails are written as files in `.data/outbox`. Admins sign in at `/admin` with the email and password set in the previous step.
+   Open the site at `http://localhost:5173` and the admin area at `http://localhost:5173/admin`.
+   The API listens on `http://127.0.0.1:3000`. Generated emails appear in `.data/outbox`.
 
-Seed data is synthetic. Stripe and Azure OpenAI keys are optional; never commit them.
+Seeded albums, shows and band details are synthetic sample content. Replace them before any public
+launch.
 
 ## Configuration
 
+Local settings are stored in `.env`, which is created by `npm run env:init` and excluded from Git.
+See [.env.example](.env.example) for the local template. Do not commit secrets.
+
 | Setting | Purpose | Default |
 |---|---|---|
-| `PAYMENTS` | `fake` or `stripe` payment provider | `fake` |
-| `CHAT` | `fake` or `azure` chat provider | `fake` |
+| `NODE_ENV` | Runtime environment | `development` |
+| `HOST` | API bind address | `127.0.0.1` |
+| `PORT` | API port | `3000` |
+| `DATABASE_PATH` | SQLite database file | `.data/overclocked.sqlite` |
+| `APP_ORIGIN` | Origin allowed for browser requests | `http://localhost:5173` |
+| `SESSION_SECRET` | Signs admin sessions | Generated by `env:init` |
+| `TOKEN_SECRET` | Signs email action links | Generated by `env:init` |
+| `ALLOW_INSECURE_COOKIES` | Development-only HTTP cookie setting | `false` |
+| `RATE_LIMIT_MAX` | API request limit | `120` |
+| `PAYMENTS`, `CHAT` | Integration mode placeholders | `fake` |
 
-Settings live in `.env`, copied from `.env.example`. Secrets (Stripe test key, signing secret, Azure OpenAI key) are not listed here. The app refuses to start with a live Stripe key. Setting names beyond these are defined during implementation.
+Payment checkout, live email delivery and AI chat are not implemented. Keep integration settings
+at their local defaults; do not add real service credentials.
 
 ## Testing
 
 ```powershell
 npm run check
+npm run build
 npm run test:e2e
-npm test -- oversell
 ```
 
-`check` runs type checking, linting, and unit and API tests. `test:e2e` runs Playwright journeys with accessibility checks. `oversell` proves 200 simultaneous attempts on 50 tickets sell exactly 50. Tests use fakes and synthetic data; no network or cloud services are needed. Manual and optional live-service scenarios are in the [quickstart](specs/001-overclocked-website/quickstart.md). Standards: [testing](.github/standards/testing.md).
+`check` runs TypeScript checks, linting, formatting checks and unit/API tests. `build` builds the
+web and API workspaces. `test:e2e` runs Playwright browser journeys with accessibility checks.
+Tests use synthetic data and fakes; they do not verify live external services. The
+[testing standard](.github/standards/testing.md) and [quickstart](specs/001-overclocked-website/quickstart.md)
+describe the test workflow.
 
 ## Deployment
 
-The site runs on the owner's machine first. The hosting choice is not yet made; it needs a permanent disk and a single running server ([ADR 0002](docs/adr/0002-use-sqlite-for-storage-and-background-work.md)). Environments and pipeline: To be confirmed.
+There is no hosted environment or deployment workflow. The application is intended for local
+development while hosting and operational requirements remain undecided. GitHub Actions runs
+verification on pull requests and pushes to `master`; it does not deploy the site. See the
+[CI workflow](.github/workflows/ci.yml) and the specification's [open questions](specs/001-overclocked-website/spec.md#open-questions)
+before planning a public launch.
 
 ## Project Structure
 
 | Path | Contains |
 |---|---|
-| `apps/web`, `apps/api`, `packages/shared` | Application code (planned, see the [plan](specs/001-overclocked-website/plan.md#source-code-repository-root)) |
-| `specs/` | Feature specification, plan, contracts, tasks |
+| `apps/web/` | React public site and admin interface |
+| `apps/api/` | Express API, SQLite access and email queue |
+| `packages/shared/` | Shared TypeScript types and validation |
+| `tests/e2e/` | Playwright browser journeys |
+| `scripts/` | Local setup, database seed and browser-test helpers |
+| `assets/images/`, `mockups/` | Source images and visual design references |
+| `specs/` | Product specification, plan, contracts, quickstart and task list |
 | `docs/adr/` | Architecture decision records |
-| `mockups/` | Design mock-ups, including the chosen Blackout design |
-| `assets/` | Source images |
-| `.github/standards/` | Engineering standards |
-| `.specify/` | Spec Kit constitution, templates and scripts |
 
 ## Documentation
 
 | Topic | Where |
 |---|---|
-| Specification and acceptance scenarios | [specs/001-overclocked-website/spec.md](specs/001-overclocked-website/spec.md) |
-| Plan, research and tasks | [plan.md](specs/001-overclocked-website/plan.md), [research.md](specs/001-overclocked-website/research.md), [tasks.md](specs/001-overclocked-website/tasks.md) |
-| API, chat and page contracts | [contracts/](specs/001-overclocked-website/contracts/) |
-| Decisions | [docs/adr/](docs/adr/) |
-| Standards | [.github/standards/](.github/standards/) |
-| Project constitution | [.specify/memory/constitution.md](.specify/memory/constitution.md) |
-| Ideas not in this release | [promotion-ideas.md](specs/001-overclocked-website/promotion-ideas.md) |
+| Feature scope and acceptance scenarios | [specification](specs/001-overclocked-website/spec.md) |
+| Implementation design and data model | [plan](specs/001-overclocked-website/plan.md), [data model](specs/001-overclocked-website/data-model.md) |
+| Local setup and implemented workflows | [quickstart](specs/001-overclocked-website/quickstart.md) |
+| API and page contracts | [contracts](specs/001-overclocked-website/contracts/) |
+| Architecture decisions | [docs/adr/](docs/adr/) |
+| Engineering standards | [.github/standards/](.github/standards/) |
+| Project principles | [constitution](.specify/memory/constitution.md) |
+| Promotion ideas | [promotion-ideas.md](specs/001-overclocked-website/promotion-ideas.md) |
 
 ## Support and Ownership
 
@@ -151,10 +183,15 @@ The site runs on the owner's machine first. The hosting choice is not yet made; 
 |---|---|
 | Product owner | Chris Lewis |
 | Technical owner | To be confirmed |
-| Support | To be confirmed |
+| Support channel | To be confirmed |
+| Private security contact | To be confirmed |
 
-Report security concerns privately to the product owner, not in public issues.
+Do not report security concerns in public issues. The project owner should establish a private
+security contact before inviting external contributions or launching the site.
 
 ## Contributing
 
-Work follows the Spec Kit flow (specify, plan, tasks, implement) and the [constitution](.specify/memory/constitution.md): tests first, security review and decision records for significant choices. Open a pull request against `main`.
+Work in a feature branch and open a pull request for review. GitHub Actions runs the project
+checks on pull requests and pushes to `master`. Follow the [project constitution](.specify/memory/constitution.md):
+write tests before implementation, review security implications and record significant
+architectural decisions in an ADR.

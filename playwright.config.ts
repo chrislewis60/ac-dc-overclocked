@@ -1,4 +1,17 @@
 import { defineConfig, devices } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { dirname, resolve, sep } from 'node:path';
+
+const dataDirectory = resolve('.data');
+const databasePointer = resolve(dataDirectory, 'e2e-current');
+const databaseName = readFileSync(databasePointer, 'utf8').trim();
+if (!/^e2e-[0-9a-f-]+\.sqlite$/.test(databaseName)) {
+  throw new Error('The browser-test database name is invalid.');
+}
+const databasePath = resolve(dataDirectory, databaseName);
+if (dirname(databasePath) !== dataDirectory || !databasePath.startsWith(`${dataDirectory}${sep}`)) {
+  throw new Error('The browser-test database must be inside .data.');
+}
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -20,7 +33,7 @@ export default defineConfig({
       NODE_ENV: 'test',
       PORT: '3000',
       HOST: '127.0.0.1',
-      DATABASE_PATH: '.data/e2e.sqlite',
+      DATABASE_PATH: databasePath,
       APP_ORIGIN: 'http://127.0.0.1:5173',
       SESSION_SECRET: 'e2e-session-secret-that-is-long-and-not-real',
       TOKEN_SECRET: 'e2e-token-secret-that-is-long-and-not-real',

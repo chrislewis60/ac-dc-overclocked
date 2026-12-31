@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { expectNoSeriousAccessibilityIssues } from './support/accessibility.js';
 
 test('admin signs in by keyboard, publishes a show and can end the session', async ({ page }) => {
   await page.goto('/admin');
   await expect(page.getByRole('heading', { name: 'Admin sign in' })).toBeVisible();
+  await expectNoSeriousAccessibilityIssues(page);
 
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
@@ -13,7 +15,10 @@ test('admin signs in by keyboard, publishes a show and can end the session', asy
   await page.keyboard.press('Enter');
 
   await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
+  await expectNoSeriousAccessibilityIssues(page);
   await page.getByRole('link', { name: 'Shows' }).click();
+  await expect(page.getByRole('heading', { name: 'Shows', exact: true })).toBeVisible();
+  await expectNoSeriousAccessibilityIssues(page);
   await page.getByLabel('URL slug').fill('glasgow-e2e');
   await page.getByLabel('City', { exact: true }).fill('Glasgow');
   await page.getByLabel('Country code').fill('GB');

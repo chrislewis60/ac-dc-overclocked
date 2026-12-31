@@ -122,24 +122,24 @@ These need the product owner:
 ### Tests first
 
 - [x] T050 [P] [US3] Write failing sign-in tests in `apps/api/tests/admin/session.test.ts`: same reply for an unknown email and wrong password, rate limit, cookie settings, idle and total expiry, sign-out and disabled admins
-- [X] T051 [P] [US3] Write a failing access test in `apps/api/tests/admin/access.test.ts` that reads every admin route from `contracts/openapi.yaml` and expects 401 without a session (FR-030)
-- [X] T052 [P] [US3] Write failing content tests in `apps/api/tests/admin/content.test.ts`: valid and invalid shows, ticket types and albums, refused deletion of items in use, and audit entries (FR-031, FR-034)
-- [X] T053 [P] [US3] Write failing subscriber data tests in `apps/api/tests/admin/people.test.ts`: active subscribers only, escaped spreadsheet formulas, deletion with suppression, and audit entries (FR-033)
-- [ ] T054 [P] [US3] Write a failing browser journey in `tests/e2e/admin-content.spec.ts`: keyboard sign-in, create and publish a show, and session ended state
+- [x] T051 [P] [US3] Write a failing access test in `apps/api/tests/admin/access.test.ts` that reads every admin route from `contracts/openapi.yaml` and expects 401 without a session (FR-030)
+- [x] T052 [P] [US3] Write failing content tests in `apps/api/tests/admin/content.test.ts`: valid and invalid shows, ticket types and albums, refused deletion of items in use, and audit entries (FR-031, FR-034)
+- [x] T053 [P] [US3] Write failing subscriber data tests in `apps/api/tests/admin/people.test.ts`: active subscribers only, escaped spreadsheet formulas, deletion with suppression, and audit entries (FR-033)
+- [x] T054 [P] [US3] Write a failing browser journey in `tests/e2e/admin-content.spec.ts`: keyboard sign-in, create and publish a show, and session ended state
 
 ### Implementation
 
 - [x] T055 [P] [US3] Create `apps/api/src/db/migrations/004_admin.sql` for admins, sessions and the audit log. Apply data-model.md `admins.email_key`, data-model.md `admin_sessions.token_hash`, data-model.md `admin_sessions.last_seen_at` and data-model.md `admin_sessions.expires_at`, and block changes to rows covered by data-model.md `audit_log.action`
 - [x] T056 [US3] Implement password hashing, sessions and the admin check in `apps/api/src/admin/passwords.ts` and `apps/api/src/admin/sessions.ts`, following ADR 0005
 - [x] T057 [US3] Create the add-an-admin command in `scripts/create-admin.ts`, reading the password from a hidden prompt
-- [X] T058 [US3] Implement the audit log in `apps/api/src/admin/audit.ts`
-- [X] T059 [US3] Implement the content editor for shows, ticket types and albums in `apps/api/src/admin/collections.ts`. Also check data-model.md `shows.starts_at_local`, data-model.md `shows.doors_at_local`, data-model.md `shows.time_zone`, data-model.md `shows.general_sale_at` and data-model.md `shows.presale_at`
-- [X] T060 [US3] Implement subscriber export and personal data deletion in `apps/api/src/admin/people.ts`
-- [X] T061 [US3] Implement the session, content, people and summary endpoints in `apps/api/src/admin/routes.ts`, with sign-up totals by source in `apps/api/src/admin/summary.ts`
-- [ ] T062 [P] [US3] Build sign-in and the admin frame in `apps/web/src/admin/SignInPage.tsx` and `apps/web/src/admin/AdminLayout.tsx`, loaded separately from the public site
-- [ ] T063 [P] [US3] Build the dashboard in `apps/web/src/admin/DashboardPage.tsx`
-- [ ] T064 [P] [US3] Build the content lists and forms in `apps/web/src/admin/content/`, with the Admin list states in `contracts/pages.md`
-- [ ] T065 [P] [US3] Build subscriber export and deletion in `apps/web/src/admin/PeoplePage.tsx`, confirming before deletion
+- [x] T058 [US3] Implement the audit log in `apps/api/src/admin/audit.ts`
+- [x] T059 [US3] Implement the content editor for shows, ticket types and albums in `apps/api/src/admin/collections.ts`. Also check data-model.md `shows.starts_at_local`, data-model.md `shows.doors_at_local`, data-model.md `shows.time_zone`, data-model.md `shows.general_sale_at` and data-model.md `shows.presale_at`
+- [x] T060 [US3] Implement subscriber export and personal data deletion in `apps/api/src/admin/people.ts`
+- [x] T061 [US3] Implement the session, content, people and summary endpoints in `apps/api/src/admin/routes.ts`, with sign-up totals by source in `apps/api/src/admin/summary.ts`
+- [x] T062 [P] [US3] Build sign-in and the admin frame in `apps/web/src/admin/SignInPage.tsx` and `apps/web/src/admin/AdminLayout.tsx`, loaded separately from the public site
+- [x] T063 [P] [US3] Build the dashboard in `apps/web/src/admin/DashboardPage.tsx`
+- [x] T064 [P] [US3] Build the content lists and forms in `apps/web/src/admin/content/`, with the Admin list states in `contracts/pages.md`
+- [x] T065 [P] [US3] Build subscriber export and deletion in `apps/web/src/admin/PeoplePage.tsx`, confirming before deletion
 
 **Checkpoint**: An admin can create a show and see it on the homepage without a developer.
 

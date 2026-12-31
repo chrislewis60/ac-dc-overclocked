@@ -1,6 +1,10 @@
 # Quickstart: check that the Overclocked website works
 
-This guide describes the intended local workflows. Stripe test mode and Azure OpenAI require separate credentials and are not enabled by the local defaults.
+This guide distinguishes what works now from planned scenarios. The homepage, mailing list,
+local admin sign-in, show and album editing, subscriber export and deletion are implemented.
+Ticket purchasing, door check-in, AI chat and the promotion features are not implemented yet;
+scenarios 2 to 8 are design targets, not runnable acceptance checks. Stripe and Azure OpenAI are
+not enabled by the local defaults.
 
 ## What you need
 
@@ -23,6 +27,21 @@ npm run dev
 
 `env:init` creates `.env` once with independent local secrets; it refuses to overwrite an existing file. The defaults use fake payments and chat. The seed data is synthetic: four mock-up albums and six shows, clearly labelled as sample content. Open `http://localhost:5173`. Emails appear as files in `.data/outbox`.
 
+## Admin workflow available today
+
+1. Create the local admin account with `npm run admin:create -- --email you@example.com`.
+   The password prompt is hidden; no admin account is created through the website.
+2. Start the app and open `http://localhost:5173/admin`.
+3. Sign in, then use **Shows** to create or edit shows and ticket types. Keep a show as a draft
+   until its details are ready; published shows appear on the public tour.
+4. Use **Albums** to manage release details and publication state.
+5. Use **Subscribers** to download a CSV of active subscribers or delete an address's subscription
+   data. Deletion retains a keyed suppression hash and reports any sales records that must remain.
+6. Sign out when finished. Admin sessions expire after 30 minutes idle or 12 hours total.
+
+The admin interface currently edits shows, ticket types and albums only. It does not yet provide
+order management, refunds, check-in or promotion settings.
+
 ## Automated checks
 
 ```powershell
@@ -31,6 +50,8 @@ npm run test:e2e
 ```
 
 `check` runs type checking, linting, and unit and API tests. `test:e2e` runs the browser journeys and accessibility checks. Expect every test to pass. Report any that are skipped.
+The browser-test setup creates and removes a unique synthetic database with a test-only admin;
+it does not use the local `.data/overclocked.sqlite` database.
 
 ## Scenarios
 

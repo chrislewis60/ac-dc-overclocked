@@ -62,6 +62,49 @@ describe('admin pages', () => {
     expect(screen.getByRole('heading', { name: 'Add a show' })).toBeInTheDocument();
   });
 
+  it('creates an album through its labelled content form', async () => {
+    const album = {
+      id: '00000000-0000-4000-8000-000000000001',
+      slug: 'cold-boot',
+      title: 'Cold Boot',
+      releasedOn: '2027-01-10',
+      story: 'Debut record',
+      coverImage: '/images/cold-boot.webp',
+      listenUrl: null,
+      sortOrder: 0,
+      published: false,
+    };
+    const response = (body: unknown, status = 200) =>
+      new Response(JSON.stringify(body), {
+        status,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(response([]))
+      .mockResolvedValueOnce(response(album, 201))
+      .mockResolvedValueOnce(response([album]));
+    vi.stubGlobal('fetch', fetchMock);
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/admin/content/albums']}>
+        <Routes>
+          <Route path="/admin/content/:collection" element={<ContentPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    await user.type(await screen.findByLabelText('URL slug'), 'cold-boot');
+    await user.type(screen.getByLabelText('Album title'), 'Cold Boot');
+    await user.type(screen.getByLabelText('Release date'), '2027-01-10');
+    await user.type(screen.getByLabelText('Cover image path'), '/images/cold-boot.webp');
+    await user.click(screen.getByRole('button', { name: 'Save album' }));
+
+    expect(await screen.findByText('Cold Boot')).toBeInTheDocument();
+    expect(screen.getByText('Album saved.')).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
   it('confirms data deletion and explains suppression', async () => {
     vi.stubGlobal(
       'fetch',
@@ -83,5 +126,19 @@ describe('admin pages', () => {
     expect(await screen.findByRole('status')).toHaveTextContent(
       'Subscription data deleted and the address suppressed',
     );
+  });
+
+  it('keeps the email and makes no request when deletion is cancelled', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('confirm', vi.fn().mockReturnValue(false));
+    const user = userEvent.setup();
+    render(<PeoplePage />);
+
+    await user.type(screen.getByLabelText('Email address'), 'fan@example.test');
+    await user.click(screen.getByRole('button', { name: 'Delete data' }));
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(screen.getByLabelText('Email address')).toHaveValue('fan@example.test');
   });
 });

@@ -18,7 +18,7 @@
     "lint": "eslint .",
     "format:check": "prettier --check \"apps/**/*.{ts,tsx,css,json}\" \"packages/**/*.{ts,json}\" \"scripts/**/*.{mjs,ts}\" \"tests/**/*.ts\" \"*.{json,js,ts}\"",
     "test": "vitest run",
-    "test:e2e": "node --import tsx scripts/prepare-e2e.ts && playwright test",
+    "test:e2e": "node --import tsx scripts/run-e2e.ts",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
     "env:init": "node scripts/create-local-env.mjs",
     "db:migrate": "node --env-file-if-exists=.env --import tsx apps/api/src/db/cli-migrate.ts",
