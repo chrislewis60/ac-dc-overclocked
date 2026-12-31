@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overclocked | Headliner mock-up</title>
+  <link rel="stylesheet" href="base.css">
+  <style>
+    :root { --bg: #0c0908; --fg: #f4ece2; --accent: #ffb257; --on-accent: #1a0e04; --line: #ffffff26; }
+    .hero { position: relative; container-type: inline-size; }
+    .hero img { width: 100%; aspect-ratio: 1680 / 720; object-fit: cover; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0c0908cc, transparent 35%, transparent 75%, #0c0908); }
+    .hero h1 { position: absolute; z-index: 1; top: 1cqw; width: 100%; text-align: center; font-size: 13cqw; letter-spacing: .04em; text-shadow: 0 0 2cqw #000; }
+    .intro { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; text-align: center; padding: 1.5rem 1rem 0; }
+    .intro p { margin: 0; font-size: 1.15rem; }
+    .intro .btns { justify-content: center; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="switcher" aria-label="Mock-ups">
+    <a href="index.html">All mock-ups</a>
+    <a href="headliner.html" aria-current="page">1. Headliner</a>
+    <a href="line-up.html">2. The Line-up</a>
+    <a href="voltage.html">3. Voltage</a>
+  </nav>
+  <header class="nav">
+    <span class="display">OC</span>
+    <nav aria-label="Main">
+      <ul><li><a href="#music">Music</a></li><li><a href="#tour">Tour</a></li><li><a href="#signup">Sign up</a></li></ul>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <h1>Overclocked</h1>
+      <img src="../assets/images/chrislewis60_guitar_based_modern_rock_band_on_stage_at_massiv_68d98746-8ed1-4d41-847b-8c7856968e2b_1.png"
+           alt="Overclocked performing on a festival stage with smoke, flags and lights">
+    </div>
+    <div class="intro">
+      <p>Loud. Live. Running past the limit.</p>
+      <div class="btns">
+        <a class="btn solid" href="#tour">Tour dates</a>
+        <a class="btn" href="#music">Listen</a>
+      </div>
+    </div>
+
+    <section class="section" id="tour" aria-labelledby="tour-h">
+      <h2 id="tour-h">On the road</h2>
+      <ul class="dates">
+        <li><span class="display">12 Mar</span><span><strong>Glasgow</strong><br>Venue to be confirmed</span><a class="btn" href="#tour">Tickets<span class="skip"> for Glasgow</span></a></li>
+        <li><span class="display">14 Mar</span><span><strong>Manchester</strong><br>Venue to be confirmed</span><a class="btn" href="#tour">Tickets<span class="skip"> for Manchester</span></a></li>
+        <li><span class="display">19 Mar</span><span><strong>London</strong><br>Venue to be confirmed</span><a class="btn" href="#tour">Tickets<span class="skip"> for London</span></a></li>
+      </ul>
+      <p><small>Sample dates for layout only.</small></p>
+    </section>
+
+    <section class="section" id="music" aria-labelledby="music-h">
+      <h2 id="music-h">New music</h2>
+      <p>Debut single – title to be confirmed. A player or streaming links would sit here.</p>
+    </section>
+
+    <section class="section" id="signup" aria-labelledby="signup-h">
+      <h2 id="signup-h">Get there first</h2>
+      <p>Join the mailing list for tour news. A sign-up form would sit here.</p>
+    </section>
+  </main>
+  <footer>Overclocked – homepage mock-up</footer>
+  <script src="switcher.js"></script>
+</body>
+</html>

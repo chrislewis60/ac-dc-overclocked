@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overclocked | Redline mock-up</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="modern.css">
+  <style>
+    :root { --bg: #0d0d10; --fg: #f3f1ee; --accent: #ff3526; --on-accent: #0d0d10; --line: #f3f1ee33; --display: "Big Shoulders", Impact, sans-serif; }
+    h1, h2, h3, .display { font-weight: 900; letter-spacing: -.01em; }
+    h2 { font-size: clamp(2.8rem, 7vw, 6rem); line-height: .88; }
+
+    .hero { background: var(--accent); color: var(--on-accent); container-type: inline-size; overflow: hidden; }
+    .hero :focus-visible { outline-color: var(--on-accent); }
+    .hero .btn.solid { background: var(--on-accent); border-color: var(--on-accent); color: #fff; }
+    .hero h1 { font-size: 18cqw; line-height: .78; text-align: center; white-space: nowrap; margin: .5cqw 0 3cqw; }
+    .launch { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding: 0 clamp(1rem, 4vw, 4rem) 3.5rem; }
+    .launch h2 { font-size: clamp(2.6rem, 6vw, 5.2rem); margin-bottom: 1rem; }
+    .launch p { font-size: 1.2rem; font-weight: 500; margin: 0 0 1.5rem; }
+
+    .sleeve { position: relative; width: 72%; aspect-ratio: 1; }
+    .sleeve img { position: relative; width: 100%; box-shadow: 0 .5rem 2rem #0006; }
+    .sleeve i { position: absolute; inset: 2%; border-radius: 50%; translate: 36%; transition: translate .35s;
+      background: radial-gradient(#0d0d10 2.5%, #ff3526 3% 16%, transparent 16.5%), conic-gradient(#0000 0 8%, #fff3 12%, #0000 16% 58%, #fff3 62%, #0000 66%), repeating-radial-gradient(#0a0a0c 0 2px, #1d1d21 3px 4px); }
+    .launch .sleeve i { background: radial-gradient(#0d0d10 2.5%, #f3f1ee 3% 16%, transparent 16.5%), conic-gradient(#0000 0 8%, #fff4 12%, #0000 16% 58%, #fff4 62%, #0000 66%), repeating-radial-gradient(#0a0a0c 0 2px, #1d1d21 3px 4px); }
+
+    .gigs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .gigs li { display: flex; flex-direction: column; align-items: start; gap: .25rem; padding: 1.4rem; background: #1b1b20; border-top: 6px solid var(--accent); }
+    .gigs .display { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: .95; text-transform: uppercase; }
+    .gigs li > :last-child { margin-top: 1.25rem; }
+    .gigs li:has(.soldout) { border-color: #6b6b73; }
+
+    .band { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+    .band p { font-size: 1.2rem; }
+
+    .records { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; list-style: none; margin: 0; padding: 0; }
+    .records h3 { font-size: 2rem; margin: 1.2rem 0 .3rem; } .records p { margin: 0 0 1rem; }
+    .records .sleeve i { translate: 18%; box-shadow: 0 0 0 1px #77777f; } .records li:hover .sleeve i, .records .playing .sleeve i { translate: 36%; }
+
+    .section.join { border-top: 6px solid var(--accent); padding-top: clamp(2.5rem, 5vw, 4rem); }
+    .join h2 { margin-bottom: 1rem; }
+
+    @media (max-width: 52rem) {
+      .launch, .band { grid-template-columns: 1fr; } .launch .sleeve { order: -1; }
+      .gigs { grid-template-columns: 1fr; } .gigs li { display: grid; grid-template-columns: 1fr auto; gap: .1rem .75rem; padding: 1.2rem 1rem; } .gigs .display { font-size: 2rem; } .gigs .btn { white-space: nowrap; } .gigs li > * { grid-column: 1; }
+      .gigs li > :last-child { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; }
+      .records { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .playing .sleeve i { animation: spin 1.8s linear infinite; }
+      @keyframes spin { to { rotate: 1turn; } }
+    }
+    @media (prefers-reduced-motion: reduce) { .sleeve i { transition: none; } }
+    @media (max-width: 23rem) { .gigs li { grid-template-columns: 1fr; } .gigs li > :last-child { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .6rem; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="switcher" aria-label="Mock-ups"><a href="index.html">All mock-ups</a></nav>
+  <main id="main">
+    <div class="hero">
+      <div class="nav">
+        <span></span>
+        <nav aria-label="Main"><ul><li><a href="#tour">Tour</a></li><li><a href="#band">Band</a></li><li><a href="#albums">Albums</a></li></ul></nav>
+      </div>
+      <h1>Overclocked</h1>
+      <section class="launch" data-album aria-labelledby="new-h">
+        <div>
+          <h2 id="new-h">Eleven Gigahertz</h2>
+          <p>The fourth album, out now. Four amps, one microphone, no second takes. On tour in March 2027.</p>
+          <div class="btns" id="launch-btns"></div>
+        </div>
+        <div class="sleeve"><i></i><img src="../assets/images/chrislewis60_Use_the_supplied_mugshot_photo_as_the_reference__c7cdb048-bb78-4081-9a74-5cdc1ab7cd67_0.png"
+          alt="Eleven Gigahertz album cover: the band beside red neon lines and blue lightning"></div>
+      </section>
+    </div>
+
+    <section class="section" id="tour" aria-labelledby="tour-h">
+      <h2 id="tour-h">Six nights in March</h2>
+      <ul class="gigs" id="gigs"></ul>
+    </section>
+
+    <section class="section band" id="band" aria-labelledby="band-h">
+      <img src="../assets/images/chrislewis60_Use_the_supplied_mugshot_photo_as_the_reference__098c640e-2ecc-405f-ada2-ce8f5ce591fa_1.png"
+           alt="Overclocked standing against a cracked concrete wall lit by red strip lights" loading="lazy">
+      <div>
+        <h2 id="band-h">Built to run too hot</h2>
+        <p>Overclocked are a four-piece who met over a noise complaint in 2016. Three of them were making the noise. The fourth was the police officer sent to stop it, and he turned out to be a very good drummer.</p>
+        <p>Since then it has been four albums of loud, fast guitar music, recorded live and played louder.</p>
+      </div>
+    </section>
+
+    <section class="section" id="albums" aria-labelledby="albums-h">
+      <h2 id="albums-h">The ones before</h2>
+      <ul class="records" id="records"></ul>
+    </section>
+
+    <section class="section join" aria-labelledby="join-h">
+      <h2 id="join-h">Get the pre-sale code</h2>
+      <p>Mailing list members can buy tickets a day early. No more than one email a month.</p>
+      <form class="signup"><div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required></div>
+        <button class="btn solid">Join the list</button><p role="status"></p></form>
+    </section>
+  </main>
+  <footer><span>Overclocked</span><span>Homepage mock-up. Albums, dates and venues are sample content.</span></footer>
+  <script src="switcher.js"></script>
+  <script src="band.js"></script>
+  <script>
+    document.querySelector('#launch-btns').innerHTML = `<button type="button" class="btn solid" data-book="gla">Get tickets</button>${riffBtn(3, 'Play a clip')}`;
+    render('#gigs', SHOWS, s => `<li><span>${fmtDate(s.date)}</span><strong class="display">${s.city}</strong><span>${s.venue}</span>${bookBtn(s)}</li>`);
+    render('#records', ALBUMS.slice(0, 3).map((a, i) => ({ ...a, i })).reverse(), a => `<li data-album><div class="sleeve"><i></i><img src="${a.cover}" alt="${a.title} album cover"></div>
+      <h3>${a.title}</h3><p>${a.year}. ${a.note}</p>${riffBtn(a.i, 'Play a clip')}</li>`);
+  </script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+openapi: 3.1.0
+info:
+  title: Overclocked website API
+  version: 1.0.0
+  description: |
+    Used by the Overclocked website. Conventions are in docs/adr/0006-api-conventions.md.
+
+    - Errors use `application/problem+json` with a stable `code`.
+    - State-changing browser requests must be same-origin and send `Content-Type: application/json`.
+    - Rate-limited requests receive 429 with `Retry-After`.
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+servers:
+  - url: http://localhost:3000/api
+    description: Local
+tags:
+  - name: Content
+  - name: Mailing list
+  - name: Tickets
+  - name: Chat
+  - name: Promotion
+  - name: Admin
+security: []
+
+paths:
+  /health:
+    get:
+      tags: [Content]
+      operationId: getHealth
+      summary: Check that the API and database are working
+      responses:
+        "200": { description: Healthy }
+        "503": { $ref: "#/components/responses/Problem" }
+
+  /site:
+    get:
+      tags: [Content]
+      operationId: getSite
+      summary: Everything the homepage needs
+      responses:
+        "200":
+          description: Published content
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [shows, albums, cities, chatEnabled, paymentsMode]
+                properties:
+                  shows: { type: array, items: { $ref: "#/components/schemas/Show" } }
+                  albums: { type: array, items: { $ref: "#/components/schemas/Album" } }
+                  cities: { type: array, items: { $ref: "#/components/schemas/City" } }
+                  chatEnabled: { type: boolean }
+                  paymentsMode: { type: string, enum: [fake, test, live] }
+
+  /shows/{slug}:
+    get:
+      tags: [Content]
+      operationId: getShow
+      summary: One show with ticket types and availability
+      parameters: [{ $ref: "#/components/parameters/Slug" }]
+      responses:
+        "200":
+          description: The show
+          content: { application/json: { schema: { $ref: "#/components/schemas/Show" } } }
+        "404": { $ref: "#/components/responses/Problem" }
+
+  /subscribers:
+    post:
+      tags: [Mailing list]
+      operationId: subscribe
+      summary: Ask to join the mailing list
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email, consent]
+              properties:
+                email: { $ref: "#/components/schemas/Email" }
+                consent: { type: boolean, const: true }
+                source: { type: string, maxLength: 50 }
+                referralCode: { type: string, maxLength: 20 }
+      responses:
+        "202": { description: Same response whether or not the address is already known }
+        "400": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+
+  /subscribers/confirm:
+    post:
+      tags: [Mailing list]
+      operationId: confirmSubscriber
+      summary: Confirm an email address
+      security: [{ linkToken: [] }]
+      responses:
+        "204": { description: "Confirmed, or already confirmed" }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /subscribers/unsubscribe:
+    post:
+      tags: [Mailing list]
+      operationId: unsubscribe
+      summary: Stop marketing emails
+      security: [{ linkToken: [] }]
+      responses:
+        "204": { description: "Unsubscribed, or already unsubscribed" }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /orders:
+    post:
+      tags: [Tickets]
+      operationId: createOrder
+      summary: Hold tickets and start payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [showSlug, items, name, email, termsVersion]
+              properties:
+                showSlug: { type: string }
+                items:
+                  type: array
+                  minItems: 1
+                  maxItems: 10
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [ticketTypeId, quantity]
+                    properties:
+                      ticketTypeId: { type: string, format: uuid }
+                      quantity: { type: integer, minimum: 1, maximum: 10 }
+                name: { type: string, minLength: 1, maxLength: 100 }
+                email: { $ref: "#/components/schemas/Email" }
+                presaleCode: { type: string, maxLength: 20 }
+                termsVersion: { type: string, maxLength: 20 }
+      responses:
+        "201":
+          description: Tickets held. The browser keeps orderToken for the return visit.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [orderToken, checkoutUrl, holdExpiresAt]
+                properties:
+                  orderToken: { type: string }
+                  checkoutUrl: { type: string, format: uri }
+                  holdExpiresAt: { type: string, format: date-time }
+        "400": { $ref: "#/components/responses/Problem" }
+        "409":
+          description: "Codes: `sold_out`, `not_on_sale`, `presale_code_invalid`, `terms_changed`"
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "429": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+
+  /orders/current:
+    get:
+      tags: [Tickets]
+      operationId: getOrder
+      summary: Order status and tickets. Checks the payment if still pending.
+      security: [{ linkToken: [] }]
+      responses:
+        "200":
+          description: The order
+          content: { application/json: { schema: { $ref: "#/components/schemas/Order" } } }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /orders/current/cancel:
+    post:
+      tags: [Tickets]
+      operationId: cancelOrder
+      summary: Cancel a pending checkout and release its tickets
+      security: [{ linkToken: [] }]
+      responses:
+        "200":
+          description: The order after cancelling. It is `paid` if payment had already gone through.
+          content: { application/json: { schema: { $ref: "#/components/schemas/Order" } } }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /webhooks/stripe:
+    post:
+      tags: [Tickets]
+      operationId: stripeWebhook
+      summary: Payment events from Stripe
+      description: |
+        Verified against the raw request body. Handles `checkout.session.completed`,
+        `checkout.session.expired` and `charge.refunded`. Other events are accepted and ignored.
+      parameters:
+        - { name: Stripe-Signature, in: header, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object } } }
+      responses:
+        "200": { description: "Accepted, including repeats" }
+        "400": { $ref: "#/components/responses/Problem" }
+
+  /chat:
+    post:
+      tags: [Chat]
+      operationId: chat
+      summary: Ask the AI about the band
+      description: Behaviour, limits and evaluation are described in contracts/chat.md.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [messages]
+              properties:
+                messages:
+                  type: array
+                  minItems: 1
+                  maxItems: 11
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [role, text]
+                    properties:
+                      role: { type: string, enum: [fan, assistant] }
+                      text: { type: string, minLength: 1, maxLength: 1000 }
+      responses:
+        "200":
+          description: A checked reply
+          content: { application/json: { schema: { $ref: "#/components/schemas/ChatReply" } } }
+        "400": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+        "503":
+          description: "Codes: `chat_off`, `chat_daily_limit`, `chat_unavailable`"
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+
+  /city-votes:
+    post:
+      tags: [Promotion]
+      operationId: voteForCity
+      summary: Vote for a city. Counts once confirmed by email.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [cityId, email]
+              properties:
+                cityId: { type: string, format: uuid }
+                email: { $ref: "#/components/schemas/Email" }
+                marketingConsent: { type: boolean, default: false }
+      responses:
+        "202": { description: Confirmation email queued }
+        "400": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+
+  /city-votes/confirm:
+    post:
+      tags: [Promotion]
+      operationId: confirmCityVote
+      summary: Confirm a vote, replacing any earlier one
+      security: [{ linkToken: [] }]
+      responses:
+        "204": { description: Vote counted }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /street-team:
+    get:
+      tags: [Promotion]
+      operationId: getStreetTeam
+      summary: A subscriber's link, confirmed joins and rewards
+      security: [{ linkToken: [] }]
+      responses:
+        "200":
+          description: Progress. Never identifies who joined.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [referralCode, confirmedJoins, rewards]
+                properties:
+                  referralCode: { type: string }
+                  confirmedJoins: { type: integer, minimum: 0 }
+                  rewards:
+                    type: array
+                    items:
+                      type: object
+                      required: [name, joinsRequired, status]
+                      properties:
+                        name: { type: string }
+                        joinsRequired: { type: integer }
+                        status: { type: string, enum: [locked, earned, approved, given, declined] }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /setlist-vote:
+    get:
+      tags: [Promotion]
+      operationId: getSetlistVote
+      summary: Song options, this ticket's vote and, once finished, the result
+      security: [{ linkToken: [] }]
+      responses:
+        "200":
+          description: Voting state
+          content: { application/json: { schema: { $ref: "#/components/schemas/SetlistVote" } } }
+        "401": { $ref: "#/components/responses/Problem" }
+    put:
+      tags: [Promotion]
+      operationId: castSetlistVote
+      summary: Choose or change this ticket's song
+      security: [{ linkToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [songId]
+              properties: { songId: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Updated state
+          content: { application/json: { schema: { $ref: "#/components/schemas/SetlistVote" } } }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+
+  /admin/session:
+    get:
+      tags: [Admin]
+      operationId: getAdminSession
+      summary: Who is signed in
+      security: [{ adminSession: [] }]
+      responses:
+        "200": { description: Signed in }
+        "401": { $ref: "#/components/responses/Problem" }
+    post:
+      tags: [Admin]
+      operationId: signIn
+      summary: Sign in
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email, password]
+              properties:
+                email: { $ref: "#/components/schemas/Email" }
+                password: { type: string, minLength: 1, maxLength: 200 }
+      responses:
+        "204": { description: Signed in. Sets the session cookie. }
+        "401": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+    delete:
+      tags: [Admin]
+      operationId: signOut
+      summary: Sign out
+      security: [{ adminSession: [] }]
+      responses:
+        "204": { description: Signed out }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /admin/summary:
+    get:
+      tags: [Admin]
+      operationId: getSummary
+      summary: Sales, subscribers by source, chat use, failed emails and orders needing attention
+      security: [{ adminSession: [] }]
+      responses:
+        "200": { description: Totals without personal data }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /admin/{collection}:
+    parameters: [{ $ref: "#/components/parameters/Collection" }]
+    get:
+      tags: [Admin]
+      operationId: listContent
+      summary: List content, including drafts
+      security: [{ adminSession: [] }]
+      responses:
+        "200": { description: Items in display order }
+        "401": { $ref: "#/components/responses/Problem" }
+    post:
+      tags: [Admin]
+      operationId: createContent
+      summary: Create an item. Fields and rules are in data-model.md. Shows also accept setlistSongIds.
+      security: [{ adminSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/Content" }
+      responses:
+        "201": { description: Created }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /admin/{collection}/{id}:
+    parameters:
+      - { $ref: "#/components/parameters/Collection" }
+      - { $ref: "#/components/parameters/Id" }
+    put:
+      tags: [Admin]
+      operationId: updateContent
+      summary: Update an item
+      security: [{ adminSession: [] }]
+      requestBody: { $ref: "#/components/requestBodies/Content" }
+      responses:
+        "200": { description: Updated }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+    delete:
+      tags: [Admin]
+      operationId: deleteContent
+      summary: Delete an item that nothing depends on
+      security: [{ adminSession: [] }]
+      responses:
+        "204": { description: Deleted }
+        "401": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+
+  /admin/shows/{id}/presale-codes:
+    post:
+      tags: [Admin]
+      operationId: sendPresaleCodes
+      summary: Create and email one code to each active subscriber who does not have one
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      security: [{ adminSession: [] }]
+      responses:
+        "202": { description: Queued. Safe to repeat. }
+        "401": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+
+  /admin/shows/{id}/check-ins:
+    post:
+      tags: [Admin]
+      operationId: checkIn
+      summary: Admit one ticket
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      security: [{ adminSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [ticketToken]
+              properties: { ticketToken: { type: string, maxLength: 300 } }
+      responses:
+        "200":
+          description: The result to show door staff
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [result]
+                properties:
+                  result: { type: string, enum: [admitted, already_admitted, wrong_show, void, unknown] }
+                  ticketType: { type: string }
+                  admittedAt: { type: string, format: date-time }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /admin/orders:
+    get:
+      tags: [Admin]
+      operationId: listOrders
+      summary: Orders, newest first
+      security: [{ adminSession: [] }]
+      parameters:
+        - { name: showId, in: query, schema: { type: string, format: uuid } }
+        - { name: needsAttention, in: query, schema: { type: boolean } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        "200": { description: A page of orders and the next cursor }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /admin/rewards/{id}:
+    patch:
+      tags: [Admin]
+      operationId: decideReward
+      summary: Approve, decline or mark a reward as given
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      security: [{ adminSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties: { status: { type: string, enum: [approved, given, declined] } }
+      responses:
+        "200": { description: Updated }
+        "401": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+
+  /admin/subscribers/export:
+    post:
+      tags: [Admin]
+      operationId: exportSubscribers
+      summary: Download active subscribers as CSV. Recorded in the audit log.
+      security: [{ adminSession: [] }]
+      responses:
+        "200":
+          description: Cells that could run as spreadsheet formulas are escaped
+          content: { text/csv: { schema: { type: string } } }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /admin/people/delete:
+    post:
+      tags: [Admin]
+      operationId: deletePerson
+      summary: Delete a person's subscription, votes and rewards
+      description: Orders are listed in the response, because sales records may need to be kept (Q-02).
+      security: [{ adminSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email]
+              properties: { email: { $ref: "#/components/schemas/Email" } }
+      responses:
+        "200": { description: "What was deleted, and any orders kept" }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /admin/settings:
+    patch:
+      tags: [Admin]
+      operationId: updateSettings
+      summary: Turn the chat on or off
+      security: [{ adminSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [chatEnabled]
+              properties: { chatEnabled: { type: boolean } }
+      responses:
+        "200": { description: Updated }
+        "401": { $ref: "#/components/responses/Problem" }
+
+components:
+  securitySchemes:
+    adminSession: { type: apiKey, in: cookie, name: __Host-oc_admin }
+    linkToken:
+      type: http
+      scheme: bearer
+      description: Signed token from an emailed link. Each token works for one purpose only.
+
+  parameters:
+    Slug: { name: slug, in: path, required: true, schema: { type: string, pattern: "^[a-z0-9-]{1,80}$" } }
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Collection:
+      name: collection
+      in: path
+      required: true
+      schema: { type: string, enum: [shows, ticket-types, albums, songs, facts, cities, reward-levels] }
+
+  requestBodies:
+    Content:
+      required: true
+      content: { application/json: { schema: { type: object } } }
+
+  responses:
+    Problem:
+      description: The request could not be completed
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+
+  schemas:
+    Email: { type: string, format: email, maxLength: 254 }
+
+    Problem:
+      type: object
+      required: [title, status, code]
+      properties:
+        title: { type: string, description: Plain message suitable for the fan }
+        status: { type: integer }
+        code: { type: string }
+        requestId: { type: string }
+        fields:
+          type: object
+          description: Messages by field name
+          additionalProperties: { type: string }
+
+    Show:
+      type: object
+      required: [slug, city, country, venue, startsAt, doorsAt, timeZone, currency, saleState, ticketTypes]
+      properties:
+        slug: { type: string }
+        city: { type: string }
+        country: { type: string }
+        venue: { type: string }
+        startsAt: { type: string, description: Local time at the venue }
+        doorsAt: { type: string, description: Local time at the venue }
+        timeZone: { type: string, examples: [Europe/London] }
+        currency: { type: string, enum: [GBP, EUR] }
+        saleState: { type: string, enum: [coming_soon, presale, on_sale, sold_out, cancelled, past] }
+        presaleAt: { type: [string, "null"], format: date-time }
+        generalSaleAt: { type: [string, "null"], format: date-time }
+        ticketTypes:
+          type: array
+          items:
+            type: object
+            required: [id, name, priceMinor, maxPerOrder, availability]
+            properties:
+              id: { type: string, format: uuid }
+              name: { type: string }
+              description: { type: string }
+              priceMinor: { type: integer }
+              maxPerOrder: { type: integer }
+              availability: { type: string, enum: [available, low, sold_out] }
+              left: { type: integer, description: Present only when availability is low }
+
+    Album:
+      type: object
+      required: [slug, title, releasedOn, story, coverImage]
+      properties:
+        slug: { type: string }
+        title: { type: string }
+        releasedOn: { type: string, format: date }
+        story: { type: string }
+        coverImage: { type: string }
+        listenUrl: { type: [string, "null"], format: uri }
+
+    City:
+      type: object
+      required: [id, name, country, status, votes]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        country: { type: string }
+        status: { type: string, enum: [open, booked] }
+        votes: { type: integer, minimum: 0 }
+        showSlug: { type: [string, "null"] }
+
+    Order:
+      type: object
+      required: [status, showSlug, totalMinor, currency, tickets]
+      properties:
+        status: { type: string, enum: [pending, paid, expired, refunded] }
+        showSlug: { type: string }
+        totalMinor: { type: integer }
+        currency: { type: string }
+        tickets:
+          type: array
+          items:
+            type: object
+            required: [ticketType, status, token]
+            properties:
+              ticketType: { type: string }
+              status: { type: string, enum: [valid, admitted, void] }
+              token: { type: string }
+
+    SetlistVote:
+      type: object
+      required: [state, options]
+      properties:
+        state: { type: string, enum: [closed, open, finished] }
+        chosenSongId: { type: [string, "null"], format: uuid }
+        options:
+          type: array
+          items:
+            type: object
+            required: [songId, title]
+            properties:
+              songId: { type: string, format: uuid }
+              title: { type: string }
+              votes: { type: integer, description: Present only when finished }
+
+    ChatReply:
+      type: object
+      additionalProperties: false
+      required: [text, actions]
+      properties:
+        text: { type: string, minLength: 1, maxLength: 1200 }
+        actions:
+          type: array
+          maxItems: 2
+          items:
+            type: object
+            additionalProperties: false
+            required: [type]
+            properties:
+              type: { type: string, enum: [open_tickets, open_album, open_city_vote, open_mailing_list] }
+              slug: { type: string, description: Required for tickets and albums }

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overclocked | Monochrome mock-up</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="modern.css">
+  <style>
+    :root { --bg: #fff; --fg: #0a0a0a; --accent: #e00b00; --on-accent: #fff; --line: #0a0a0a33; --display: Archivo, "Arial Black", sans-serif; }
+    h1, h2, h3, .display { font-weight: 900; font-stretch: 125%; letter-spacing: -.035em; }
+    h2 { font-size: clamp(2.2rem, 5.6vw, 5rem); line-height: .95; }
+
+    .hero { position: relative; isolation: isolate; background: #fff; container-type: inline-size; }
+    .hero h1 { position: relative; z-index: 1; font-size: 9.6cqw; line-height: .74; text-align: center; white-space: nowrap; color: #fff; mix-blend-mode: difference; margin: 1.5cqw 0 -3.2cqw; }
+    .hero img { width: 100%; min-height: 24rem; object-fit: cover; filter: grayscale(1) contrast(1.15); }
+    .now { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem 3rem; padding: 1.5rem clamp(1rem, 4vw, 4rem); border-bottom: 2px solid; }
+    .now p { margin: 0; font-size: 1.2rem; }
+
+    .story { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+    .story h2, .story p:last-child { margin-bottom: 0; }
+
+    .faces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; list-style: none; margin: 0; padding: 0; }
+    .faces div { aspect-ratio: 3 / 4; background: url("../assets/images/chrislewis60_police_mugshot_style_of_photo_of_a_modern_and_ve_9f042a0a-5b9f-473d-9cd6-02b0bf1b2103_1.png") 0 100% / auto 130%; filter: grayscale(1) contrast(1.25); }
+    .faces li:nth-child(2) div { background-position-x: 33%; } .faces li:nth-child(3) div { background-position-x: 69%; } .faces li:nth-child(4) div { background-position-x: 99%; }
+    .faces p { margin: 0; padding: .9rem clamp(.5rem, 1.5vw, 1.5rem); line-height: 1.35; }
+    .faces strong { display: block; font-size: 1.15rem; }
+
+    .records { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; list-style: none; margin: 0; padding: 0; }
+    .records li { display: flex; flex-direction: column; align-items: start; }
+    .records img { width: 100%; } .records h3 { font-size: 1.35rem; margin: 1rem 0 .4rem; }
+    .records p { margin: 0 0 1rem; } .records .btn { margin-top: auto; }
+    .playing .btn { background: var(--fg); color: var(--bg); }
+
+    .dark { background: #0a0a0a; color: #fff; --line: #fff4; }
+    .gigs { list-style: none; margin: 0; padding: 0; }
+    .gigs li { display: grid; grid-template-columns: 9rem 1.3fr 1fr 9.5rem; align-items: center; gap: 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+    .gigs .display { font-size: clamp(1.5rem, 3.2vw, 2.7rem); line-height: 1; }
+    .gigs li > :last-child { justify-self: end; }
+    .dark :focus-visible { outline-color: #fff; }
+
+    .join h2 { max-width: 14em; margin-bottom: 1rem; }
+    .join .btn.solid { background: var(--fg); border-color: var(--fg); }
+
+    @media (max-width: 60rem) { .records { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 52rem) {
+      .hero img { min-height: 0; } .story { grid-template-columns: 1fr; }
+      .faces { grid-template-columns: repeat(2, 1fr); }
+      .gigs li { grid-template-columns: 1fr auto; gap: .2rem 1rem; } .gigs .display { font-size: 1.3rem; } .gigs .btn { white-space: nowrap; } .gigs li > * { grid-column: 1; }
+      .gigs li > :last-child { grid-column: 2; grid-row: 1 / span 3; }
+    }
+    @media (max-width: 30rem) { .records { grid-template-columns: 1fr; } }
+    @media (max-width: 23rem) { .gigs li { grid-template-columns: 1fr; } .gigs li > :last-child { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .6rem; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="switcher" aria-label="Mock-ups"><a href="index.html">All mock-ups</a></nav>
+  <main id="main">
+    <div class="hero">
+      <div class="nav">
+        <span>New album out now</span>
+        <nav aria-label="Main"><ul><li><a href="#band">Band</a></li><li><a href="#albums">Albums</a></li><li><a href="#tour">Tour</a></li></ul></nav>
+      </div>
+      <h1>Overclocked</h1>
+      <img src="../assets/images/chrislewis60_photo_of_a_rock_band_for_the_cover_image_of_a_ma_11a81ae0-c9fe-4a21-91ff-5f2945dcdfbb_0.png"
+           alt="Black and white portrait of the four members of Overclocked staring down the camera">
+      <div class="now">
+        <p id="next"></p>
+        <div class="btns"><button type="button" class="btn solid" data-book="gla">Get tickets</button><a class="btn" href="#albums">Listen</a></div>
+      </div>
+    </div>
+
+    <section class="section story" id="band" aria-labelledby="band-h">
+      <h2 id="band-h">Four people. One noise complaint. Ten years of volume.</h2>
+      <div>
+        <p>Overclocked started in a lock-up in 2016. Someone rang the police about the noise, and the officer who turned up is now the drummer.</p>
+        <p>They write short, heavy songs and play them live without backing tracks. Four albums in, nobody has asked them to turn it down twice.</p>
+      </div>
+    </section>
+
+    <ul class="faces" aria-label="Band members">
+      <li><div role="img" aria-label="Guitarist with long dark hair and a pinstripe jacket"></div><p><strong>Guitar</strong>Owns one jacket.</p></li>
+      <li><div role="img" aria-label="Bass player in thick black glasses and leather"></div><p><strong>Bass</strong>Has never smiled in a photo.</p></li>
+      <li><div role="img" aria-label="Singer with dark wavy hair and a lace top"></div><p><strong>Vocals</strong>Does not need the microphone.</p></li>
+      <li><div role="img" aria-label="Drummer in a police uniform, lowering red sunglasses"></div><p><strong>Drums</strong>Came to arrest the other three.</p></li>
+    </ul>
+
+    <section class="section" id="albums" aria-labelledby="albums-h">
+      <h2 id="albums-h">Albums</h2>
+      <ul class="records" id="records"></ul>
+    </section>
+
+    <div class="dark">
+      <section class="section" id="tour" aria-labelledby="tour-h">
+        <h2 id="tour-h">Tour, March 2027</h2>
+        <ul class="gigs" id="gigs"></ul>
+      </section>
+    </div>
+
+    <section class="section join" aria-labelledby="join-h">
+      <h2 id="join-h">Hear it first. Get in first.</h2>
+      <p>New music and pre-sale codes by email, no more than once a month.</p>
+      <form class="signup"><div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required></div>
+        <button class="btn solid">Join the list</button><p role="status"></p></form>
+    </section>
+  </main>
+  <footer><span>Overclocked</span><span>Homepage mock-up. Albums, dates and venues are sample content.</span></footer>
+  <script src="switcher.js"></script>
+  <script src="band.js"></script>
+  <script>
+    const next = SHOWS.find(left);
+    document.querySelector('#next').innerHTML = `Next show: <strong>${next.city}, ${fmtDate(next.date)}</strong>, ${next.venue}`;
+    render('#gigs', SHOWS, s => `<li><span>${fmtDate(s.date)}</span><strong class="display">${s.city}</strong><span>${s.venue}</span>${bookBtn(s)}</li>`);
+    render('#records', ALBUMS.map((a, i) => ({ ...a, i })).reverse(), a => `<li data-album><img src="${a.cover}" alt="${a.title} album cover">
+      <h3>${a.title}</h3><p>${a.year}. ${a.note}</p>${riffBtn(a.i, 'Play a clip')}</li>`);
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+/* Shared look for the Monochrome family (9A to 9D). Loads after base, shared and modern. */
+:root { --bg: #fff; --fg: #0a0a0a; --accent: #e00b00; --on-accent: #fff; --line: #0a0a0a33; --display: Archivo, "Arial Black", sans-serif; }
+h1, h2, h3, .display { font-weight: 900; font-stretch: 125%; letter-spacing: -.035em; }
+h2 { font-size: clamp(2.2rem, 5.6vw, 5rem); line-height: .95; }
+.bw { filter: grayscale(1) contrast(1.15); }
+.wordmark { white-space: nowrap; text-align: center; line-height: .74; font-size: 9.6cqw; }
+
+.now { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem 3rem; padding: 1.5rem clamp(1rem, 4vw, 4rem); }
+.now p { margin: 0; font-size: 1.2rem; }
+
+.story { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+.story h2, .story p:last-child { margin-bottom: 0; }
+
+.records { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; list-style: none; margin: 0; padding: 0; }
+.records li { display: flex; flex-direction: column; align-items: start; }
+.records img { width: 100%; }
+.records h3 { font-size: 1.35rem; margin: 1rem 0 .4rem; }
+.records p { margin: 0 0 1rem; }
+.records .btn { margin-top: auto; }
+.playing .btn { background: var(--fg); color: var(--bg); }
+
+.gigs { list-style: none; margin: 0; padding: 0; }
+.gigs li { display: grid; grid-template-columns: 9rem 1.3fr 1fr 9.5rem; align-items: center; gap: 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.gigs .display { font-size: clamp(1.5rem, 3.2vw, 2.7rem); line-height: 1; }
+.gigs li > :last-child { justify-self: end; }
+.gigs .btn { white-space: nowrap; }
+
+.invert { background: var(--fg); color: var(--bg); --line: color-mix(in srgb, currentColor 27%, transparent); }
+.invert :focus-visible { outline-color: currentColor; }
+.join h2 { max-width: 14em; margin-bottom: 1rem; }
+
+@media (max-width: 60rem) { .records { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 52rem) {
+  .story { grid-template-columns: 1fr; }
+  .gigs li { grid-template-columns: 1fr auto; gap: .2rem 1rem; } .gigs li > * { grid-column: 1; }
+  .gigs li > :last-child { grid-column: 2; grid-row: 1 / span 3; }
+  .gigs .display { font-size: 1.3rem; }
+}
+@media (max-width: 30rem) { .records { grid-template-columns: 1fr; } }
+@media (max-width: 23rem) { .gigs li { grid-template-columns: 1fr; } .gigs li > :last-child { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .6rem; } }

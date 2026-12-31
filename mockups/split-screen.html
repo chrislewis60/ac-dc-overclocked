@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overclocked | Split Screen mock-up</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="modern.css">
+  <link rel="stylesheet" href="mono.css">
+  <style>
+    .split { display: grid; grid-template-columns: 42% 58%; isolation: isolate; background: #fff; }
+    .faces, .split h1 { grid-area: 1 / 1; position: sticky; top: 0; height: 100vh; }
+    .faces { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #fff; }
+    .faces div { background: url("../assets/images/chrislewis60_photo_of_a_rock_band_for_the_cover_image_of_a_ma_11a81ae0-c9fe-4a21-91ff-5f2945dcdfbb_0.png") 2% 55% / auto 130%; }
+    .faces div:nth-child(2) { background-position-x: 31%; } .faces div:nth-child(3) { background-position-x: 65%; } .faces div:nth-child(4) { background-position-x: 98%; }
+    /* The dark edge keeps the white half of the vertical name readable over the photos. */
+    .faces::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 9vh; background: linear-gradient(90deg, transparent, #0a0a0a 55%); }
+    .split h1 { z-index: 2; justify-self: end; translate: 50%; writing-mode: vertical-rl; rotate: 180deg; font-size: 9.5vh; color: #fff; mix-blend-mode: difference; pointer-events: none; }
+
+    .side { grid-area: 1 / 2; min-width: 0; padding-left: 6vh; }
+    .side .section { padding-block: clamp(3rem, 6vw, 5rem); padding-inline: clamp(1.5rem, 3vw, 3.5rem); }
+    .side .nav { padding-inline: clamp(1.5rem, 3vw, 3.5rem); }
+    .side h2 { font-size: clamp(2rem, 4.2vw, 4rem); }
+    .side .open { min-height: calc(100vh - 7rem); display: flex; flex-direction: column; justify-content: end; }
+    .side .open h2 { font-size: clamp(2.4rem, 5.4vw, 5.5rem); }
+    .open p { font-size: 1.2rem; margin: 0 0 1.5rem; }
+    .side .records { grid-template-columns: 1fr 1fr; }
+    .side .gigs li { grid-template-columns: 1fr auto; gap: .2rem 1rem; } .side .gigs li > * { grid-column: 1; }
+    .side .gigs li > :last-child { grid-column: 2; grid-row: 1 / span 3; }
+    .side .gigs .display { font-size: clamp(1.3rem, 2.8vw, 2.5rem); }
+    .side section + section { border-top: 2px solid; padding-top: clamp(3rem, 6vw, 5rem); }
+
+    @media (max-width: 52rem) {
+      .split { display: block; container-type: inline-size; }
+      .faces, .split h1 { position: relative; height: auto; }
+      .split h1 { justify-self: auto; writing-mode: horizontal-tb; rotate: none; translate: none; font-size: 9.6cqw; margin: 1.25rem 0 -3.2cqw; }
+      .faces div { aspect-ratio: 1; } .faces::after { display: none; }
+      .side { padding-left: 0; } .side .open { min-height: 0; }
+      .side .section, .side .nav { padding-inline: 1rem; }
+    }
+    @media (max-width: 30rem) { .side .records { grid-template-columns: 1fr; } }
+    @media (max-width: 23rem) { .side .open h2 { font-size: 10vw; } .side .gigs li { grid-template-columns: 1fr; } .side .gigs li > :last-child { grid-column: 1; grid-row: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="switcher" aria-label="Mock-ups"><a href="index.html">All mock-ups</a></nav>
+  <main id="main" class="split">
+    <h1 class="wordmark">Overclocked</h1>
+    <div class="faces bw" role="img" aria-label="Black and white portraits of the four members of Overclocked"><div></div><div></div><div></div><div></div></div>
+    <div class="side">
+      <div class="nav">
+        <span></span>
+        <nav aria-label="Main"><ul><li><a href="#tour">Tour</a></li><li><a href="#band">Band</a></li><li><a href="#albums">Albums</a></li></ul></nav>
+      </div>
+      <section class="section open" aria-labelledby="new-h">
+        <h2 id="new-h">Eleven Gigahertz. Out now.</h2>
+        <p id="next"></p>
+        <div class="btns"><button type="button" class="btn solid" data-book="gla">Get tickets</button><a class="btn" href="#albums">Listen</a></div>
+      </section>
+
+      <section class="section" id="tour" aria-labelledby="tour-h">
+        <h2 id="tour-h">Tour, March 2027</h2>
+        <ul class="gigs" id="gigs"></ul>
+      </section>
+
+      <section class="section" id="band" aria-labelledby="band-h">
+        <h2 id="band-h">Three musicians and a policeman</h2>
+        <p>Overclocked are a four-piece rock band who started in a lock-up in 2016. A neighbour complained about the noise. The officer who came round could play the drums, and they did not have a drummer.</p>
+        <p>They write short, heavy songs and play them live with no backing tracks. Eleven Gigahertz is their fourth album.</p>
+      </section>
+
+      <section class="section" id="albums" aria-labelledby="albums-h">
+        <h2 id="albums-h">Albums</h2>
+        <ul class="records" id="records"></ul>
+      </section>
+
+      <section class="section join" aria-labelledby="join-h">
+        <h2 id="join-h">Join the mailing list</h2>
+        <p>Pre-sale codes and new music, no more than once a month.</p>
+        <form class="signup"><div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required></div>
+          <button class="btn solid">Join the list</button><p role="status"></p></form>
+      </section>
+    </div>
+  </main>
+  <footer><span>Overclocked</span><span>Homepage mock-up. Albums, dates and venues are sample content.</span></footer>
+  <script src="switcher.js"></script>
+  <script src="band.js"></script>
+  <script src="mono.js"></script>
+</body>
+</html>

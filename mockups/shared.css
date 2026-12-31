@@ -1,0 +1,36 @@
+/* Shared by mock-ups 6 and 8 to 10. Each page themes the ticketing with --tix-* and its own colours. */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button, select, input { font: inherit; }
+.section + .section { padding-top: 0; }
+button.btn { background: none; color: inherit; cursor: pointer; }
+button.btn.solid { background: var(--accent); color: var(--on-accent); }
+.soldout { display: inline-block; padding: .5rem 1rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; font-size: .85rem; border: 2px dashed currentColor; }
+
+.tix { width: min(36rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); overflow: auto; padding: 1.5rem;
+  background: var(--tix-bg, var(--bg)); color: var(--tix-fg, var(--fg)); border: 3px solid var(--tix-edge, var(--accent)); }
+.tix::backdrop { background: #000c; }
+.tix h2 { font-size: 2.2rem; margin: .5rem 0 1rem; outline: none; }
+.tix-top { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; }
+.tix-x { width: 2.75rem; height: 2.75rem; border: 0; background: none; color: inherit; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.tix form > label { display: block; font-weight: 700; margin: 1rem 0 .3rem; }
+.tix select, .tix input:not([type=radio]) { width: 100%; padding: .7rem; background: #fff; color: #111; border: 2px solid #777; }
+.tix fieldset { border: 0; padding: 0; margin: 1rem 0 0; min-width: 0; }
+.tix legend { font-weight: 700; margin-bottom: .5rem; }
+.stage { width: 45%; margin: 0 auto .5rem; padding: .3rem; text-align: center; text-transform: uppercase; letter-spacing: .3em; font-size: .75rem; background: var(--accent); color: var(--on-accent); }
+.zone { display: flex; align-items: center; gap: .75rem; margin: 0 auto .5rem; padding: .7rem 1rem; border: 2px solid var(--line); cursor: pointer; }
+.zone.pit { width: 76%; } .zone.floor { width: 88%; }
+.zone span { display: grid; } .zone span:last-child { margin-left: auto; text-align: right; }
+.zone:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.zone:has(:disabled) { cursor: not-allowed; border-style: dashed; }
+.zone:has(:disabled) strong { text-decoration: line-through; }
+.zone:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.zone input { accent-color: var(--accent); width: 1.2rem; height: 1.2rem; flex: none; }
+.tix-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.25rem; }
+.tix-foot p { margin: 0; font-size: 1.2rem; }
+
+.stub { display: grid; grid-template-columns: 1.5fr 1fr; background: #f6eedb; color: #17120c; }
+.stub > div { display: grid; align-content: start; gap: .2rem; padding: 1.1rem; min-width: 0; overflow-wrap: anywhere; }
+.stub > div + div { border-left: 3px dashed #17120c; }
+.stub .display { font-size: clamp(1.7rem, 7vw, 2.6rem); }
+.bars { height: 2.2rem; margin-top: .4rem; background: repeating-linear-gradient(90deg, #17120c 0 2px, transparent 2px 5px, #17120c 5px 9px, transparent 9px 11px); }
+@media (max-width: 30rem) { .zone.pit, .zone.floor { width: 100%; } }

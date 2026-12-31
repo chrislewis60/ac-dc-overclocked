@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overclocked | Blackout mock-up</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="modern.css">
+  <link rel="stylesheet" href="mono.css">
+  <style>
+    :root { --bg: #0a0a0a; --fg: #fff; --line: #ffffff40; }
+    .hero { container-type: inline-size; }
+    .hero img { width: 100%; min-height: 22rem; object-fit: cover; }
+    .hero h1 { position: relative; margin-top: -4.6cqw; text-shadow: 0 0 2.5cqw #0a0a0a99; }
+    .hero .now { padding-top: 2rem; }
+
+    .live { width: 100%; max-height: 80vh; object-fit: cover; object-position: 50% 60%; }
+
+    .records { display: block; }
+    .records li { display: grid; grid-template-columns: 9rem 1.2fr 1fr auto; align-items: center; gap: clamp(1rem, 3vw, 3rem); padding: 1.25rem 0; border-top: 1px solid var(--line); }
+    .records img { filter: grayscale(1) contrast(1.2) brightness(1.4); }
+    .records li:hover img, .records .playing img { filter: none; }
+    .records h3 { font-size: clamp(1.5rem, 3.2vw, 2.7rem); line-height: 1; margin: 0; }
+    .records p, .records .btn { margin: 0; }
+
+    @media (max-width: 52rem) {
+      .hero img { min-height: 17rem; }
+      .records li { grid-template-columns: 6.5rem 1fr; gap: .5rem 1rem; align-items: start; }
+      .records img { grid-row: 1 / span 3; } .records li > :not(img) { grid-column: 2; justify-self: start; }
+      .records h3 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="switcher" aria-label="Mock-ups"><a href="index.html">All mock-ups</a></nav>
+  <main id="main">
+    <div class="hero">
+      <div class="nav">
+        <span>New album out now</span>
+        <nav aria-label="Main"><ul><li><a href="#tour">Tour</a></li><li><a href="#band">Band</a></li><li><a href="#albums">Albums</a></li></ul></nav>
+      </div>
+      <img class="bw" src="../assets/images/chrislewis60_photo_of_a_rock_band_for_the_cover_image_of_a_ma_672a9d73-f36d-4b6e-bf97-a930c187b375_3.png"
+           alt="Black and white close-up of the four members of Overclocked leaning on each other">
+      <h1 class="wordmark">Overclocked</h1>
+      <div class="now">
+        <p id="next"></p>
+        <div class="btns"><button type="button" class="btn solid" data-book="gla">Get tickets</button><a class="btn" href="#albums">Listen</a></div>
+      </div>
+    </div>
+
+    <div class="invert">
+      <section class="section" id="tour" aria-labelledby="tour-h">
+        <h2 id="tour-h">Tour, March 2027</h2>
+        <ul class="gigs" id="gigs"></ul>
+      </section>
+    </div>
+
+    <img class="live bw" src="../assets/images/chrislewis60_guitar_based_modern_rock_band_on_stage_at_massiv_68d98746-8ed1-4d41-847b-8c7856968e2b_2.png"
+         alt="Overclocked on stage in front of flags and smoke, the singer gripping the microphone stand" loading="lazy">
+
+    <section class="section story" id="band" aria-labelledby="band-h">
+      <h2 id="band-h">The police came. One of them stayed.</h2>
+      <div>
+        <p>In 2016 three people were rehearsing in a lock-up, far too loudly. The officer sent to stop them sat down at a borrowed drum kit, and Overclocked became a four-piece.</p>
+        <p>They have made four albums since, all recorded live in a room, and they still play without backing tracks.</p>
+      </div>
+    </section>
+
+    <section class="section" id="albums" aria-labelledby="albums-h">
+      <h2 id="albums-h">Albums</h2>
+      <ul class="records" id="records"></ul>
+    </section>
+
+    <section class="section join" aria-labelledby="join-h">
+      <h2 id="join-h">Get tickets a day early</h2>
+      <p>Join the mailing list for pre-sale codes and new music. No more than one email a month.</p>
+      <form class="signup"><div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required></div>
+        <button class="btn solid">Join the list</button><p role="status"></p></form>
+    </section>
+  </main>
+  <footer><span>Overclocked</span><span>Homepage mock-up. Albums, dates and venues are sample content.</span></footer>
+  <script src="switcher.js"></script>
+  <script src="band.js"></script>
+  <script src="mono.js"></script>
+</body>
+</html>
