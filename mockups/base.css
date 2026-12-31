@@ -1,0 +1,38 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.5; background: var(--bg); color: var(--fg); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, .display { font-family: Impact, "Arial Narrow Bold", "Oswald", sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; margin: 0; }
+h2 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1.5rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; background: #fff; color: #000; padding: .5rem 1rem; }
+
+.switcher { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; padding: .4rem 1rem; background: #fff; color: #111; font-size: .85rem; }
+.switcher [aria-current="page"] { font-weight: 700; text-decoration: none; }
+
+.nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem clamp(1rem, 5vw, 4rem); }
+.nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+.nav a { text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; }
+.nav a:hover { color: var(--accent); }
+
+.section { padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 5vw, 4rem); max-width: 80rem; margin: 0 auto; }
+
+.btn { display: inline-block; padding: .9rem 2rem; border: 2px solid var(--accent); text-decoration: none; text-transform: uppercase; letter-spacing: .15em; font-weight: 700; font-size: .85rem; }
+.btn.solid { background: var(--accent); color: var(--on-accent); }
+.btns { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+.dates { list-style: none; margin: 0; padding: 0; }
+.dates li { display: grid; grid-template-columns: 6rem 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.dates .display { font-size: 1.6rem; color: var(--accent); }
+.dates .btn { padding: .5rem 1rem; }
+
+footer { text-align: center; padding: 2rem 1rem; border-top: 1px solid var(--line); font-size: .85rem; }
+
+@media (max-width: 36rem) {
+  .dates li { grid-template-columns: 5rem 1fr; }
+  .dates .btn { grid-column: 2; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

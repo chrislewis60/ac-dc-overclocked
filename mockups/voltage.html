@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overclocked | Voltage mock-up</title>
+  <link rel="stylesheet" href="base.css">
+  <style>
+    :root { --bg: #05070d; --fg: #eef4ff; --accent: #4cc4ff; --on-accent: #02121c; --line: #4cc4ff40; }
+    .hero { container-type: inline-size; text-align: center; }
+    .hero img { width: 100%; }
+    .hero h1 { position: relative; margin-top: -8cqw; font-size: 17cqw; color: #fff; text-shadow: .5cqw 0 #ff3b30, -.5cqw 0 #1f9dff, 0 0 3cqw #000; }
+    .hero p { text-transform: uppercase; letter-spacing: .4em; margin: 1rem; }
+    .hero .btns { justify-content: center; padding: 0 1rem; }
+    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 3rem; align-items: center; }
+    .split img { box-shadow: -1rem 0 3rem #1f9dff66, 1rem 0 3rem #ff3b3066; }
+    .tracks { padding: 0; margin: 0; list-style: none; counter-reset: t; }
+    .tracks li { counter-increment: t; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+    .tracks li::before { content: "0" counter(t); color: var(--accent); margin-right: 1.5rem; font-weight: 700; }
+    .live { width: 100%; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="switcher" aria-label="Mock-ups">
+    <a href="index.html">All mock-ups</a>
+    <a href="headliner.html">1. Headliner</a>
+    <a href="line-up.html">2. The Line-up</a>
+    <a href="voltage.html" aria-current="page">3. Voltage</a>
+  </nav>
+  <header class="nav">
+    <span class="display">Overclocked</span>
+    <nav aria-label="Main">
+      <ul><li><a href="#album">Album</a></li><li><a href="#live">Live</a></li></ul>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <img src="../assets/images/chrislewis60_photo_of_a_rock_band_for_the_cover_image_of_a_ma_11a81ae0-c9fe-4a21-91ff-5f2945dcdfbb_0.png"
+           alt="Portrait of the four members of Overclocked in warm, low light">
+      <h1>Overclocked</h1>
+      <p>Maximum voltage</p>
+      <div class="btns">
+        <a class="btn solid" href="#album">Hear the album</a>
+        <a class="btn" href="#live">See us live</a>
+      </div>
+    </div>
+
+    <section class="section split" id="album" aria-labelledby="album-h">
+      <img src="../assets/images/chrislewis60_Use_the_supplied_mugshot_photo_as_the_reference__c7cdb048-bb78-4081-9a74-5cdc1ab7cd67_0.png"
+           alt="Album artwork: the band beside red neon lines and blue lightning">
+      <div>
+        <h2 id="album-h">The debut album</h2>
+        <ol class="tracks">
+          <li>Track title to be confirmed</li>
+          <li>Track title to be confirmed</li>
+          <li>Track title to be confirmed</li>
+          <li>Track title to be confirmed</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="live" aria-labelledby="live-h">
+      <img class="live" src="../assets/images/chrislewis60_guitar_based_modern_rock_band_on_stage_at_massiv_1e0189d8-a70a-4b24-acd9-8ff0ecd8a4b2_3.png"
+           alt="Overclocked playing an outdoor stage surrounded by smoke and flags" loading="lazy">
+      <div class="section">
+        <h2 id="live-h">Live</h2>
+        <ul class="dates">
+          <li><span class="display">12 Mar</span><span><strong>Glasgow</strong><br>Venue to be confirmed</span><a class="btn" href="#live">Tickets<span class="skip"> for Glasgow</span></a></li>
+          <li><span class="display">14 Mar</span><span><strong>Manchester</strong><br>Venue to be confirmed</span><a class="btn" href="#live">Tickets<span class="skip"> for Manchester</span></a></li>
+          <li><span class="display">19 Mar</span><span><strong>London</strong><br>Venue to be confirmed</span><a class="btn" href="#live">Tickets<span class="skip"> for London</span></a></li>
+        </ul>
+        <p><small>Sample dates for layout only.</small></p>
+      </div>
+    </section>
+  </main>
+  <footer>Overclocked – homepage mock-up</footer>
+  <script src="switcher.js"></script>
+</body>
+</html>

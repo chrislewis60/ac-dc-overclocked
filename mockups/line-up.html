@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overclocked | The Line-up mock-up</title>
+  <link rel="stylesheet" href="base.css">
+  <style>
+    :root { --bg: #e9e4da; --fg: #151311; --accent: #a3180f; --on-accent: #fff; --line: #15131140; }
+    body { font-family: "Courier New", monospace; }
+    .hero { position: relative; container-type: inline-size; }
+    .hero img { width: 100%; }
+    .hero h1 { position: absolute; top: 1.2cqw; width: 100%; text-align: center; font-size: 10cqw; letter-spacing: .08em; color: #151311; }
+    .tape { background: #f5c400; color: #151311; text-align: center; font-weight: 700; text-transform: uppercase; letter-spacing: .25em; padding: .8rem 1rem; border-block: 4px solid #151311; }
+    .release { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 3rem; align-items: center; }
+    .release img { border: .75rem solid #fff; box-shadow: 0 1rem 2rem #0005; rotate: -2deg; }
+    .files { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; padding: 0; list-style: none; }
+    .files li { background: #f7f3ea; border: 1px solid var(--line); border-top: .5rem solid var(--accent); padding: 1.25rem; }
+    .files h3 { font-size: 1.8rem; margin-bottom: .5rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="switcher" aria-label="Mock-ups">
+    <a href="index.html">All mock-ups</a>
+    <a href="headliner.html">1. Headliner</a>
+    <a href="line-up.html" aria-current="page">2. The Line-up</a>
+    <a href="voltage.html">3. Voltage</a>
+  </nav>
+  <header class="nav">
+    <span>Case file: OC-001</span>
+    <nav aria-label="Main">
+      <ul><li><a href="#evidence">Music</a></li><li><a href="#sightings">Tour</a></li><li><a href="#suspects">Band</a></li></ul>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <h1>Overclocked</h1>
+      <img src="../assets/images/chrislewis60_police_mugshot_style_of_photo_of_a_modern_and_ve_9f042a0a-5b9f-473d-9cd6-02b0bf1b2103_1.png"
+           alt="The four members of Overclocked standing in a police line-up">
+    </div>
+    <div class="tape">Wanted for excessive volume</div>
+
+    <section class="section release" id="evidence" aria-labelledby="evidence-h">
+      <img src="../assets/images/chrislewis60_Use_the_supplied_mugshot_photo_as_the_reference__43a9459f-2739-4e55-bfe9-5794a5bba375_1.png"
+           alt="Album artwork: the band against a cracked wall with red lights and blue sparks">
+      <div>
+        <h2 id="evidence-h">Exhibit A</h2>
+        <p>The debut album. Title and release date to be confirmed.</p>
+        <div class="btns"><a class="btn solid" href="#evidence">Pre-order</a><a class="btn" href="#evidence">Listen</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="suspects" aria-labelledby="suspects-h">
+      <h2 id="suspects-h">The suspects</h2>
+      <ul class="files">
+        <li><h3>No. 1</h3>Name TBC<br>Offence: reckless guitar</li>
+        <li><h3>No. 2</h3>Name TBC<br>Offence: low-end disturbance</li>
+        <li><h3>No. 3</h3>Name TBC<br>Offence: dangerous vocals</li>
+        <li><h3>No. 4</h3>Name TBC<br>Offence: beating things loudly</li>
+      </ul>
+      <p><small>Roles are placeholders – confirm who plays what.</small></p>
+    </section>
+
+    <section class="section" id="sightings" aria-labelledby="sightings-h">
+      <h2 id="sightings-h">Next sightings</h2>
+      <ul class="dates">
+        <li><span class="display">12 Mar</span><span><strong>Glasgow</strong><br>Venue to be confirmed</span><a class="btn" href="#sightings">Tickets<span class="skip"> for Glasgow</span></a></li>
+        <li><span class="display">14 Mar</span><span><strong>Manchester</strong><br>Venue to be confirmed</span><a class="btn" href="#sightings">Tickets<span class="skip"> for Manchester</span></a></li>
+        <li><span class="display">19 Mar</span><span><strong>London</strong><br>Venue to be confirmed</span><a class="btn" href="#sightings">Tickets<span class="skip"> for London</span></a></li>
+      </ul>
+      <p><small>Sample dates for layout only.</small></p>
+    </section>
+  </main>
+  <footer>Overclocked – homepage mock-up</footer>
+  <script src="switcher.js"></script>
+</body>
+</html>

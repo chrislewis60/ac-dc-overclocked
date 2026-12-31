@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overclocked | Contact Sheet mock-up</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="modern.css">
+  <link rel="stylesheet" href="mono.css">
+  <style>
+    :root {
+      --portrait: url("../assets/images/chrislewis60_photo_of_a_rock_band_for_the_cover_image_of_a_ma_11a81ae0-c9fe-4a21-91ff-5f2945dcdfbb_0.png");
+      --huddle: url("../assets/images/chrislewis60_photo_of_a_rock_band_for_the_cover_image_of_a_ma_672a9d73-f36d-4b6e-bf97-a930c187b375_3.png");
+      --lineup: url("../assets/images/chrislewis60_police_mugshot_style_of_photo_of_a_modern_and_ve_9f042a0a-5b9f-473d-9cd6-02b0bf1b2103_1.png");
+      --live-a: url("../assets/images/chrislewis60_guitar_based_modern_rock_band_on_stage_at_massiv_65e7ea8b-7306-4ae0-b476-fcb8efc862a3_0.png");
+      --live-b: url("../assets/images/chrislewis60_guitar_based_modern_rock_band_on_stage_at_massiv_68d98746-8ed1-4d41-847b-8c7856968e2b_2.png");
+      --live-c: url("../assets/images/chrislewis60_guitar_based_modern_rock_band_on_stage_at_massiv_68d98746-8ed1-4d41-847b-8c7856968e2b_1.png");
+    }
+    .hero { position: relative; isolation: isolate; background: #fff; container-type: inline-size; }
+    .hero h1 { position: relative; z-index: 1; color: #fff; mix-blend-mode: difference; margin: 1.5cqw 0 -3.2cqw; }
+    .sheet { background: #0a0a0a; padding: 5cqw clamp(.5rem, 1.5vw, 1.5rem) 1rem; }
+    .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; padding: 1.5rem 0; margin-bottom: .75rem;
+      background: repeating-linear-gradient(90deg, #d9d9d9 0 .6rem, transparent .6rem 1.5rem) 0 .4rem / 100% .55rem no-repeat, repeating-linear-gradient(90deg, #d9d9d9 0 .6rem, transparent .6rem 1.5rem) 0 calc(100% - .4rem) / 100% .55rem no-repeat, #161616; }
+    .frame { position: relative; aspect-ratio: 3 / 2; }
+    .frame div { position: absolute; inset: 0; background: var(--img) var(--at, 50% 50%) / var(--zoom, cover); }
+    .frame svg { position: absolute; z-index: 1; inset: -9%; width: 118%; height: 118%; overflow: visible; fill: none; stroke: #ff1a0d; stroke-width: 2.4; stroke-linecap: round; }
+
+    .pick { display: grid; grid-template-columns: 1.6fr 1fr; }
+    .pick img { width: 100%; height: 100%; object-fit: cover; }
+    .pick div { padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 4vw, 4rem); align-self: center; }
+    .pick h2 { font-size: clamp(2rem, 4vw, 3.6rem); }
+
+    @media (max-width: 52rem) {
+      .strip { grid-template-columns: repeat(2, 1fr); }
+      .pick { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="switcher" aria-label="Mock-ups"><a href="index.html">All mock-ups</a></nav>
+  <main id="main">
+    <div class="hero">
+      <div class="nav">
+        <span>New album out now</span>
+        <nav aria-label="Main"><ul><li><a href="#band">Band</a></li><li><a href="#tour">Tour</a></li><li><a href="#albums">Albums</a></li></ul></nav>
+      </div>
+      <h1 class="wordmark">Overclocked</h1>
+      <div class="sheet" role="img" aria-label="A photographer's contact sheet of Overclocked: eight black and white frames of portraits and live shots, with one group portrait circled in red">
+        <div class="strip">
+          <div class="frame"><div class="bw" style="--img: var(--lineup); --at: 0 50%"></div></div>
+          <div class="frame"><div class="bw" style="--img: var(--live-a); --at: 43% 75%; --zoom: auto 170%"></div></div>
+          <div class="frame"><div class="bw" style="--img: var(--huddle); --at: 48% 50%"></div>
+            <svg viewBox="0 0 100 70" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" style="stroke-width: 6px" d="M22 9C48-1 90 2 96 28c5 26-22 40-50 39C16 66 1 50 4 30 7 13 30 3 58 5c12 1 22 4 28 9"/></svg></div>
+          <div class="frame"><div class="bw" style="--img: var(--live-b); --at: 92% 80%; --zoom: auto 170%"></div></div>
+        </div>
+        <div class="strip">
+          <div class="frame"><div class="bw" style="--img: var(--portrait); --at: 98% 45%; --zoom: auto 150%"></div></div>
+          <div class="frame"><div class="bw" style="--img: var(--live-c); --at: 45% 50%"></div></div>
+          <div class="frame"><div class="bw" style="--img: var(--portrait); --at: 5% 50%; --zoom: auto 120%"></div>
+            <svg viewBox="0 0 100 70" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" style="stroke-width: 6px" d="M14 14c24 14 48 28 73 43M86 12C62 27 38 42 13 59"/></svg></div>
+          <div class="frame"><div class="bw" style="--img: var(--lineup); --at: 66% 85%; --zoom: auto 170%"></div></div>
+        </div>
+      </div>
+      <div class="now">
+        <p id="next"></p>
+        <div class="btns"><button type="button" class="btn solid" data-book="gla">Get tickets</button><a class="btn" href="#albums">Listen</a></div>
+      </div>
+    </div>
+
+    <section class="pick invert" id="band" aria-labelledby="band-h">
+      <img class="bw" src="../assets/images/chrislewis60_photo_of_a_rock_band_for_the_cover_image_of_a_ma_672a9d73-f36d-4b6e-bf97-a930c187b375_3.png"
+           alt="The circled frame at full size: the four band members with their arms round each other">
+      <div>
+        <h2 id="band-h">The one we kept</h2>
+        <p>Overclocked have been a band since 2016, when a noise complaint brought a police officer to their rehearsal room. He is the one on the right. He plays the drums now.</p>
+        <p>Four albums on, they still record live and tour without backing tracks.</p>
+      </div>
+    </section>
+
+    <section class="section" id="tour" aria-labelledby="tour-h">
+      <h2 id="tour-h">Tour, March 2027</h2>
+      <ul class="gigs" id="gigs"></ul>
+    </section>
+
+    <section class="section" id="albums" aria-labelledby="albums-h">
+      <h2 id="albums-h">Albums</h2>
+      <ul class="records" id="records"></ul>
+    </section>
+
+    <div class="invert">
+      <section class="section join" aria-labelledby="join-h">
+        <h2 id="join-h">Join the mailing list</h2>
+        <p>Pre-sale codes, new music and photos from the road. No more than one email a month.</p>
+        <form class="signup"><div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required></div>
+          <button class="btn solid">Join the list</button><p role="status"></p></form>
+      </section>
+    </div>
+  </main>
+  <footer><span>Overclocked</span><span>Homepage mock-up. Albums, dates and venues are sample content.</span></footer>
+  <script src="switcher.js"></script>
+  <script src="band.js"></script>
+  <script src="mono.js"></script>
+</body>
+</html>

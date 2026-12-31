@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overclocked | Cut &amp; Paste mock-up</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    :root { --bg: #f3efe4; --fg: #111; --accent: #d4004f; --on-accent: #fff; --line: #1116; --pink: #ff2e79; --yellow: #ffe600; }
+    body { font-family: "Courier New", monospace; font-weight: 600; overflow-x: clip;
+      background: var(--bg) radial-gradient(#0000001c 1px, transparent 1.4px) 0 0 / 7px 7px; }
+    .hero { position: relative; margin: 0 auto; max-width: 90rem; container-type: inline-size; padding: 0 2cqw 4rem; }
+    .xerox { position: relative; background: var(--pink); isolation: isolate; rotate: -1.2deg; box-shadow: 0 0 0 .6rem #fff;
+      clip-path: polygon(-2% -3%, 102% -3%, 102% 97%, 96% 99%, 90% 97%, 83% 100%, 75% 98%, 66% 101%, 58% 98%, 49% 100%, 41% 97%, 32% 100%, 24% 98%, 15% 101%, 8% 98%, -2% 100%); }
+    .xerox img { width: 100%; min-height: 20rem; object-fit: cover; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.7) brightness(1.25); }
+    .xerox::after { content: ""; position: absolute; inset: 0; background: radial-gradient(#0009 28%, transparent 32%) 0 0 / 5px 5px; mix-blend-mode: soft-light; }
+    .ransom { display: flex; justify-content: center; flex-wrap: nowrap; margin: 1cqw 0 -4cqw; position: relative; z-index: 2; font-size: 9.6cqw; line-height: 1; }
+    .ransom b { padding: .06em .11em; font-weight: 700; box-shadow: .04em .05em 0 #0005; background: #fff; }
+    .ransom b:nth-child(2n) { background: #111; color: #fff; rotate: -5deg; }
+    .ransom b:nth-child(3n) { background: var(--yellow); color: #111; font-family: Georgia, serif; rotate: 4deg; text-transform: lowercase; }
+    .ransom b:nth-child(4n) { background: var(--pink); color: #111; font-family: "Arial Black", sans-serif; font-size: .85em; rotate: -3deg; translate: 0 .1em; }
+    .ransom b:nth-child(5n) { background: #fff; color: #111; font-family: "Courier New", monospace; rotate: 6deg; }
+    .sticker { position: absolute; z-index: 3; right: 4cqw; bottom: 1.5rem; width: 11rem; height: 11rem; display: grid; place-items: center; text-align: center; rotate: 12deg; border: 0; cursor: pointer;
+      font: 1.5rem/1.1 Impact, sans-serif; text-transform: uppercase; color: #111; background: var(--yellow);
+      clip-path: polygon(50% 0, 60% 12%, 75% 5%, 79% 21%, 95% 25%, 88% 40%, 100% 50%, 88% 60%, 95% 75%, 79% 79%, 75% 95%, 60% 88%, 50% 100%, 40% 88%, 25% 95%, 21% 79%, 5% 75%, 12% 60%, 0 50%, 12% 40%, 5% 25%, 21% 21%, 25% 5%, 40% 12%); }
+    .sticker:focus-visible { outline: none; background: #111; color: #fff; }
+
+    h2 { display: inline-block; background: #111; color: #fff; padding: .15em .35em; rotate: -1.5deg; }
+    .cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; }
+    .typed { background: #fff; padding: 2rem; rotate: .6deg; border: 1px solid #0003; position: relative; font-size: 1.05rem; }
+    .typed::before, .snap::before { content: ""; position: absolute; top: -.9rem; left: 50%; width: 7rem; height: 1.8rem; background: #ffe60099; rotate: -4deg; translate: -50%; }
+    .typed mark { background: var(--yellow); } .typed del { text-decoration: line-through 3px var(--accent); }
+    .scrawl { font: italic 700 1.6rem/1.35 "Segoe Print", "Comic Sans MS", cursive; color: var(--accent); rotate: -4deg; align-self: center; }
+
+    .snaps { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2.5rem 2rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+    .snap { position: relative; background: #fff; padding: .9rem .9rem 1.4rem; box-shadow: .4rem .5rem 0 #1118; transition: rotate .2s, scale .2s; }
+    .snap:nth-child(odd) { rotate: -2.5deg; } .snap:nth-child(even) { rotate: 2deg; translate: 0 1rem; }
+    .snap:hover, .snap:focus-within, .snap.playing { rotate: 0deg; scale: 1.03; z-index: 1; }
+    .snap img { width: 100%; filter: grayscale(1) brightness(2.4) contrast(1.25); } .snap:hover img, .snap:focus-within img, .snap.playing img { filter: none; }
+    .snap h3 { font-size: 1.8rem; margin-top: .9rem; } .snap p { font-size: .9rem; }
+
+    .stubs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+    .stubs li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; padding: 1.2rem 1.6rem; background: var(--yellow);
+      mask: radial-gradient(circle at 0 50%, transparent .7rem, #000 .75rem) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent .7rem, #000 .75rem) right / 51% 100% no-repeat; }
+    .stubs li:nth-child(3n+2) { background: #ff8fb6; rotate: 1deg; } .stubs li:nth-child(3n) { background: #fff; rotate: -1deg; }
+    .stubs .display { display: block; font-size: 2.3rem; }
+    .stubs .btn.solid { background: #111; border-color: #111; color: #fff; } .stubs :focus-visible { outline-color: #111; }
+    .soldout { rotate: -10deg; border: 4px double #b00020; color: #b00020; background: #fff; }
+    @media (max-width: 48rem) { .cols { grid-template-columns: 1fr; } .sticker { width: 8rem; height: 8rem; font-size: 1.1rem; bottom: 0; } .hero { padding-bottom: 6.5rem; } .xerox img { min-height: 0; } .stubs li { padding-inline: 1.3rem; } .stubs .btn { padding: .8rem 1rem; } .stubs .display { font-size: 1.9rem; } }
+    @media (prefers-reduced-motion: reduce) { .snap { transition: none; } }
+    @media (max-width: 23rem) { .stubs li { grid-template-columns: 1fr; justify-items: start; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="switcher" aria-label="Mock-ups"><a href="index.html">All mock-ups</a></nav>
+  <header class="nav">
+    <span>Issue 11 / Free / Please photocopy</span>
+    <nav aria-label="Main"><ul><li><a href="#band">Band</a></li><li><a href="#albums">Albums</a></li><li><a href="#tour">Tour</a></li></ul></nav>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <h1><span class="vh">Overclocked</span><span class="ransom" aria-hidden="true"></span></h1>
+      <div class="xerox"><img src="../assets/images/chrislewis60_photo_of_a_rock_band_for_the_cover_image_of_a_ma_672a9d73-f36d-4b6e-bf97-a930c187b375_3.png"
+        alt="The four members of Overclocked slumped together, arms round shoulders, photocopied in black and pink"></div>
+      <button type="button" class="sticker" data-book="gla">Get your tickets here</button>
+    </div>
+
+    <section class="section" id="band" aria-labelledby="band-h">
+      <h2 id="band-h">Who are this lot?</h2>
+      <div class="cols">
+        <div class="typed">
+          <p>Overclocked are <del>three</del> four people from a lock-up with bad wiring. In 2016 somebody rang the police about the noise. The officer who turned up <mark>is now the drummer</mark>.</p>
+          <p>They play guitar music at the speed of a bad decision. No backing tracks, no costume changes, no apology to the neighbours. If you have ever wanted to be shouted at by someone in excellent jewellery, this is your band.</p>
+        </div>
+        <p class="scrawl">He still wears the uniform. We have stopped asking.</p>
+      </div>
+    </section>
+
+    <section class="section" id="albums" aria-labelledby="albums-h">
+      <h2 id="albums-h">Records that broke things</h2>
+      <ul class="snaps" id="snaps"></ul>
+    </section>
+
+    <section class="section" id="tour" aria-labelledby="tour-h">
+      <h2 id="tour-h">Tear one off</h2>
+      <ul class="stubs" id="stubs"></ul>
+    </section>
+  </main>
+  <footer>Overclocked – homepage mock-up. Albums, dates and venues are sample content.</footer>
+  <script src="switcher.js"></script>
+  <script src="band.js"></script>
+  <script>
+    document.querySelector('.ransom').innerHTML = [...'OVERCLOCKED'].map(c => `<b>${c}</b>`).join('');
+    render('#snaps', ALBUMS, (a, i) => `<li class="snap" data-album><img src="${a.cover}" alt="${a.title} album cover">
+      <h3>${a.title}</h3><p>${a.year}. ${a.note}</p>${riffBtn(i)}</li>`);
+    render('#stubs', SHOWS, s => `<li><span>${fmtDate(s.date)}<strong class="display">${s.city}</strong>${s.venue}</span>${bookBtn(s, 'Tickets')}</li>`);
+  </script>
+</body>
+</html>
