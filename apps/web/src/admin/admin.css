@@ -1,0 +1,278 @@
+.admin-frame {
+  min-height: 100vh;
+  background: #0b0b0b;
+}
+
+.admin-header,
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid #ffffff40;
+}
+
+.admin-header {
+  justify-content: space-between;
+}
+
+.admin-header p {
+  margin: 0 auto 0 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-brand {
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.admin-brand span {
+  color: #ff362c;
+  font-size: 0.78em;
+}
+
+.admin-nav a {
+  padding: 0.45rem 0;
+  text-underline-offset: 0.3em;
+}
+
+.admin-nav a[aria-current='page'] {
+  color: #ff625b;
+  font-weight: 700;
+}
+
+.admin-content,
+.admin-status {
+  width: min(100%, 88rem);
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+}
+
+.admin-content > h1,
+.admin-sign-in h1 {
+  margin-bottom: 2rem;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+}
+
+.admin-content section + section {
+  margin-top: 2.5rem;
+}
+
+.admin-content h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.admin-content h3 {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.admin-panel,
+.admin-stat {
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid #ffffff40;
+  background: #141414;
+}
+
+.admin-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+}
+
+.admin-stat h3 {
+  margin-bottom: 0.75rem;
+  color: #d4d4d4;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.admin-stat p,
+.admin-stat ul {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.admin-source-list,
+.admin-item-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-source-list li,
+.admin-item-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid #ffffff40;
+}
+
+.admin-item-list h3,
+.admin-item-list p {
+  margin: 0 0 0.4rem;
+}
+
+.admin-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.admin-content-grid > section,
+.admin-content-grid .admin-panel {
+  min-width: 0;
+}
+
+.admin-content form,
+.admin-sign-in form {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-content label,
+.admin-sign-in label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.admin-content input,
+.admin-content select,
+.admin-content textarea,
+.admin-sign-in input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #aaa;
+  border-radius: 0;
+  background: #080808;
+  color: #fff;
+  font: inherit;
+}
+
+.admin-content textarea {
+  resize: vertical;
+}
+
+.admin-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.admin-ticket-types {
+  margin-top: 1.5rem;
+}
+
+.admin-ticket-type {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid #ffffff40;
+}
+
+.admin-ticket-type legend {
+  padding-inline: 0.5rem;
+  font-weight: 800;
+}
+
+.admin-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.admin-checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 0.65rem !important;
+}
+
+.admin-checkbox input {
+  width: 1.25rem;
+  min-height: 1.25rem;
+}
+
+.button-secondary {
+  border-color: #aaa;
+  background: transparent;
+  color: #fff;
+}
+
+.button-danger {
+  border-color: #c52b25;
+  background: #8f1e19;
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.admin-error,
+.admin-success {
+  max-width: 50rem;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid #ff625b;
+  background: #25100f;
+}
+
+.admin-success {
+  border-color: #63c58a;
+  background: #102017;
+}
+
+.admin-frame-error {
+  margin-inline: clamp(1rem, 4vw, 3rem);
+}
+
+.admin-sign-in {
+  width: min(100% - 2rem, 34rem);
+  min-height: 100vh;
+  margin-inline: auto;
+  padding-block: clamp(2rem, 8vh, 6rem);
+}
+
+.admin-back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+
+.admin-sign-in .admin-panel {
+  padding: clamp(1.25rem, 5vw, 3rem);
+}
+
+.admin-sign-in h1 {
+  margin-bottom: 1rem;
+}
+
+.admin-sign-in .eyebrow,
+.admin-content .eyebrow {
+  color: #ff625b;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 54rem) {
+  .admin-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 35rem) {
+  .admin-field-grid {
+    grid-template-columns: 1fr;
+  }
+}

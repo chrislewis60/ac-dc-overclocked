@@ -1,0 +1,87 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter, Route, Routes } from 'react-router';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import DashboardPage from '../src/admin/DashboardPage.js';
+import PeoplePage from '../src/admin/PeoplePage.js';
+import ContentPage from '../src/admin/content/ContentPage.js';
+
+describe('admin pages', () => {
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
+
+  it('recovers from a dashboard error and shows grouped summary data', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            sales: { orders: 0, tickets: 0, revenueByCurrency: [] },
+            subscribersBySource: [{ source: 'direct', count: 2 }],
+            chatUsage: { requests: 0, inputTokens: 0, outputTokens: 0 },
+            failedEmails: 0,
+            ordersNeedingAttention: 0,
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        ),
+      );
+    vi.stubGlobal('fetch', fetchMock);
+    const user = userEvent.setup();
+    render(<DashboardPage />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('offline');
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+
+    expect(await screen.findByText('No paid orders yet')).toBeInTheDocument();
+    expect(screen.getByText('direct')).toBeInTheDocument();
+  });
+
+  it('loads a content collection and provides an empty state', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValue(
+          new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json' } }),
+        ),
+    );
+    render(
+      <MemoryRouter initialEntries={['/admin/content/shows']}>
+        <Routes>
+          <Route path="/admin/content/:collection" element={<ContentPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByText('No shows yet.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Add a show' })).toBeInTheDocument();
+  });
+
+  it('confirms data deletion and explains suppression', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ deleted: true, ordersKept: [] }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      ),
+    );
+    vi.stubGlobal('confirm', vi.fn().mockReturnValue(true));
+    const user = userEvent.setup();
+    render(<PeoplePage />);
+
+    await user.type(screen.getByLabelText('Email address'), 'fan@example.test');
+    await user.click(screen.getByRole('button', { name: 'Delete data' }));
+
+    expect(window.confirm).toHaveBeenCalledOnce();
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      'Subscription data deleted and the address suppressed',
+    );
+  });
+});

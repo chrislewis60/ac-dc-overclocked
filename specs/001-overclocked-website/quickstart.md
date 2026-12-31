@@ -1,6 +1,6 @@
 # Quickstart: check that the Overclocked website works
 
-This guide describes the finished feature. **The commands do not exist until the implementation tasks create them.**
+This guide describes the intended local workflows. Stripe test mode and Azure OpenAI require separate credentials and are not enabled by the local defaults.
 
 ## What you need
 
@@ -14,14 +14,14 @@ Scenarios 1 to 6 need no accounts, keys or internet connection after installatio
 
 ```powershell
 npm install
-Copy-Item .env.example .env
+npm run env:init
 npm run db:migrate
 npm run db:seed
 npm run admin:create -- --email you@example.com
 npm run dev
 ```
 
-The seed data is synthetic: the four mock-up albums and six shows. Open `http://localhost:5173`. Emails appear as files in `.data/outbox`.
+`env:init` creates `.env` once with independent local secrets; it refuses to overwrite an existing file. The defaults use fake payments and chat. The seed data is synthetic: four mock-up albums and six shows, clearly labelled as sample content. Open `http://localhost:5173`. Emails appear as files in `.data/outbox`.
 
 ## Automated checks
 

@@ -29,15 +29,15 @@ These need the product owner:
 
 **Purpose**: An empty project that installs, builds and checks itself.
 
-- [ ] T001 Create the npm workspace: `package.json` with the commands named in `quickstart.md`, `.gitignore` (excluding `.env`, `.data/`, `node_modules/`, build and test output), `.nvmrc` and a commented `.env.example`
-- [ ] T002 Create `tsconfig.base.json`, and `package.json` and `tsconfig.json` in each of `apps/api/`, `apps/web/` and `packages/shared/`, using the versions in `plan.md`
-- [ ] T003 Prove the database driver works on this machine with `apps/api/tests/db/driver.test.ts`: open a temporary file and complete a write transaction. If it will not install, use the fallback in `research.md` R-04 and record it in a new decision record that replaces ADR 0002
-- [ ] T004 [P] Configure linting and formatting in `eslint.config.js` and `.prettierrc.json`
-- [ ] T005 [P] Configure unit, API and component tests in `vitest.config.ts`
-- [ ] T006 [P] Configure browser tests in `playwright.config.ts`, using fakes and a temporary database, with an axe helper in `tests/e2e/support/accessibility.ts`
-- [ ] T007 [P] Create `apps/web/index.html` and `apps/web/vite.config.ts`, passing `/api` through to the API in development
-- [ ] T008 [P] Replace `.github/workflows/ggb-ai-factory-ci.yml` with `.github/workflows/ci.yml`, running `check`, `test:e2e` and a dependency vulnerability check on pull requests and `master`
-- [ ] T009 [P] With the owner's agreement, replace the GGB AI Factory project details in `.github/copilot-instructions.md` with this project's
+- [x] T001 Create the npm workspace: `package.json` with the commands named in `quickstart.md`, `.gitignore` (excluding `.env`, `.data/`, `node_modules/`, build and test output), `.nvmrc` and a commented `.env.example`
+- [x] T002 Create `tsconfig.base.json`, and `package.json` and `tsconfig.json` in each of `apps/api/`, `apps/web/` and `packages/shared/`, using the versions in `plan.md`
+- [x] T003 Prove the database driver works on this machine with `apps/api/tests/db/driver.test.ts`: open a temporary file and complete a write transaction. If it will not install, use the fallback in `research.md` R-04 and record it in a new decision record that replaces ADR 0002
+- [x] T004 [P] Configure linting and formatting in `eslint.config.js` and `.prettierrc.json`
+- [x] T005 [P] Configure unit, API and component tests in `vitest.config.ts`
+- [x] T006 [P] Configure browser tests in `playwright.config.ts`, using fakes and a temporary database, with an axe helper in `tests/e2e/support/accessibility.ts`
+- [x] T007 [P] Create `apps/web/index.html` and `apps/web/vite.config.ts`, passing `/api` through to the API in development
+- [x] T008 [P] Replace `.github/workflows/ggb-ai-factory-ci.yml` with `.github/workflows/ci.yml`, running `check`, `test:e2e` and a dependency vulnerability check on pull requests and `master`
+- [x] T009 [P] With the owner's agreement, replace the GGB AI Factory project details in `.github/copilot-instructions.md` with this project's
 
 **Checkpoint**: `npm run check` passes on an empty project.
 
@@ -49,29 +49,29 @@ These need the product owner:
 
 ### Tests first
 
-- [ ] T010 [P] Write failing settings tests in `apps/api/tests/config.test.ts`: missing secrets and live Stripe keys stop start-up, fakes are the default, and the local cookie exception is refused in production
-- [ ] T011 [P] Write failing migration tests in `apps/api/tests/db/migrate.test.ts`: files run once, in order, and a failed file changes nothing
-- [ ] T012 [P] Write failing HTTP tests in `apps/api/tests/http/app.test.ts`: health check, problem details with request ID, unknown fields rejected, cross-site changes refused, security headers, rate limits, and no personal data or tokens in logs
-- [ ] T013 [P] Write failing token tests in `apps/api/tests/http/signedTokens.test.ts`: wrong purpose, expired, altered, and signed with the previous secret
-- [ ] T014 [P] Write failing email queue tests in `apps/api/tests/email/queue.test.ts`: queued with its change or not at all, retried with increasing delays, and marked failed after the last attempt
-- [ ] T015 [P] Write a failing browser smoke test in `tests/e2e/smoke.spec.ts`: page loads, skip link works and axe finds no serious problems
+- [x] T010 [P] Write failing settings tests in `apps/api/tests/config.test.ts`: missing secrets and live Stripe keys stop start-up, fakes are the default, and the local cookie exception is refused in production
+- [x] T011 [P] Write failing migration tests in `apps/api/tests/db/migrate.test.ts`: files run once, in order, and a failed file changes nothing
+- [x] T012 [P] Write failing HTTP tests in `apps/api/tests/http/app.test.ts`: health check, problem details with request ID, unknown fields rejected, cross-site changes refused, security headers, rate limits, and no personal data or tokens in logs
+- [x] T013 [P] Write failing token tests in `apps/api/tests/http/signedTokens.test.ts`: wrong purpose, expired, altered, and signed with the previous secret
+- [x] T014 [P] Write failing email queue tests in `apps/api/tests/email/queue.test.ts`: queued with its change or not at all, retried with increasing delays, and marked failed after the last attempt
+- [x] T015 [P] Write a failing browser smoke test in `tests/e2e/smoke.spec.ts`: page loads, skip link works and axe finds no serious problems
 
 ### Implementation
 
-- [ ] T016 [P] Create the contract test helper `apps/api/tests/support/contract.ts`, which checks responses against `contracts/openapi.yaml`. Add `ajv` and `yaml` as development dependencies only
-- [ ] T017 [P] Create shared rules for problem details, email addresses and `email_key` in `packages/shared/src/common.ts`
-- [ ] T018 [P] Implement settings and start-up checks in `apps/api/src/config.ts`
-- [ ] T019 [P] Implement the clock and its fake in `apps/api/src/services/clock.ts`
-- [ ] T020 [P] Implement structured logging with redaction in `apps/api/src/http/logger.ts`
-- [ ] T021 [P] Implement signed tokens in `apps/api/src/http/signedTokens.ts`, following ADR 0005
-- [ ] T022 Implement the database connection and migration runner in `apps/api/src/db/database.ts` and `apps/api/src/db/migrate.ts`
-- [ ] T023 Implement validation, errors, same-origin checks and rate limits in `apps/api/src/http/validate.ts`, `errors.ts`, `sameOrigin.ts` and `rateLimits.ts` in the same folder
-- [ ] T024 Assemble the app, security headers and `GET /health` in `apps/api/src/http/app.ts` and `apps/api/src/server.ts`
-- [ ] T025 Implement the email queue in `apps/api/src/db/migrations/001_email_queue.sql` and `apps/api/src/email/queue.ts`, with the file-writing sender and its fake in `apps/api/src/services/email.ts`. Store references and never message content (data-model.md `email_queue.entity_id`)
-- [ ] T026 Implement the background loop in `apps/api/src/jobs.ts`, starting with email sending and stopping cleanly on shutdown
-- [ ] T027 [P] Create `scripts/build-images.mjs` to turn `assets/images/` into AVIF and WebP sizes in `apps/web/public/images/`
-- [ ] T028 [P] Carry the Blackout styles from `mockups/base.css`, `modern.css`, `mono.css` and `blackout.html` into `apps/web/src/styles/`, with the Archivo font and its licence in `apps/web/public/fonts/`
-- [ ] T029 Build the page frame, routes, error page and typed API client in `apps/web/src/App.tsx`, `apps/web/src/components/Layout.tsx` and `apps/web/src/api/client.ts`
+- [x] T016 [P] Create the contract test helper `apps/api/tests/support/contract.ts`, which checks responses against `contracts/openapi.yaml`. Add `ajv` and `yaml` as development dependencies only
+- [x] T017 [P] Create shared rules for problem details, email addresses and `email_key` in `packages/shared/src/common.ts`
+- [x] T018 [P] Implement settings and start-up checks in `apps/api/src/config.ts`
+- [x] T019 [P] Implement the clock and its fake in `apps/api/src/services/clock.ts`
+- [x] T020 [P] Implement structured logging with redaction in `apps/api/src/http/logger.ts`
+- [x] T021 [P] Implement signed tokens in `apps/api/src/http/signedTokens.ts`, following ADR 0005
+- [x] T022 Implement the database connection and migration runner in `apps/api/src/db/database.ts` and `apps/api/src/db/migrate.ts`
+- [x] T023 Implement validation, errors, same-origin checks and rate limits in `apps/api/src/http/validate.ts`, `errors.ts`, `sameOrigin.ts` and `rateLimits.ts` in the same folder
+- [x] T024 Assemble the app, security headers and `GET /health` in `apps/api/src/http/app.ts` and `apps/api/src/server.ts`
+- [x] T025 Implement the email queue in `apps/api/src/db/migrations/001_email_queue.sql` and `apps/api/src/email/queue.ts`, with the file-writing sender and its fake in `apps/api/src/services/email.ts`. Store references and never message content (data-model.md `email_queue.entity_id`)
+- [x] T026 Implement the background loop in `apps/api/src/jobs.ts`, starting with email sending and stopping cleanly on shutdown
+- [x] T027 [P] Create `scripts/build-images.mjs` to turn `assets/images/` into AVIF and WebP sizes in `apps/web/public/images/`
+- [x] T028 [P] Carry the Blackout styles from `mockups/base.css`, `modern.css`, `mono.css` and `blackout.html` into `apps/web/src/styles/`, with the Archivo font and its licence in `apps/web/public/fonts/`
+- [x] T029 Build the page frame, routes, error page and typed API client in `apps/web/src/App.tsx`, `apps/web/src/components/Layout.tsx` and `apps/web/src/api/client.ts`
 
 **Checkpoint**: The smoke test and health check pass locally and in the build check.
 
@@ -85,29 +85,29 @@ These need the product owner:
 
 ### Tests first
 
-- [ ] T030 [P] [US1] Write failing sale state tests in `apps/api/tests/content/saleState.test.ts`: every state in the contract, exact opening moments and a clock change
-- [ ] T031 [P] [US1] Write failing API tests for `GET /site` and `GET /shows/{slug}` in `apps/api/tests/content/site.test.ts`: matches the contract, hides drafts and handles no shows
-- [ ] T032 [P] [US1] Write failing mailing list API tests in `apps/api/tests/subscribers/subscribers.test.ts`: identical reply for known and new addresses, consent recorded, confirm and unsubscribe safe to repeat, expired link, and suppression (FR-010 to FR-013, SC-008)
+- [x] T030 [P] [US1] Write failing sale state tests in `apps/api/tests/content/saleState.test.ts`: every state in the contract, exact opening moments and a clock change
+- [x] T031 [P] [US1] Write failing API tests for `GET /site` and `GET /shows/{slug}` in `apps/api/tests/content/site.test.ts`: matches the contract, hides drafts and handles no shows
+- [x] T032 [P] [US1] Write failing mailing list API tests in `apps/api/tests/subscribers/subscribers.test.ts`: identical reply for known and new addresses, consent recorded, confirm and unsubscribe safe to repeat, expired link, and suppression (FR-010 to FR-013, SC-008)
 - [ ] T033 [P] [US1] Write failing page details tests in `apps/api/tests/http/pageDetails.test.ts`: title, description, share image, event data and escaped text (FR-003)
-- [ ] T034 [P] [US1] Write failing component tests in `apps/web/tests/HomePage.test.tsx` and `apps/web/tests/SignUpForm.test.tsx`, covering the Tour and Forms states in `contracts/pages.md`
-- [ ] T035 [P] [US1] Write failing browser journeys in `tests/e2e/homepage.spec.ts` and `tests/e2e/mailing-list.spec.ts`, including keyboard use, 320 pixels wide and no tracking cookies (FR-002, FR-004)
+- [x] T034 [P] [US1] Write failing component tests in `apps/web/tests/HomePage.test.tsx` and `apps/web/tests/SignUpForm.test.tsx`, covering the Tour and Forms states in `contracts/pages.md`
+- [x] T035 [P] [US1] Write failing browser journeys in `tests/e2e/homepage.spec.ts` and `tests/e2e/mailing-list.spec.ts`, including keyboard use, 320 pixels wide and no tracking cookies (FR-002, FR-004)
 
 ### Implementation
 
-- [ ] T036 [P] [US1] Create `apps/api/src/db/migrations/002_content.sql` for shows, ticket types and albums. Apply data-model.md `shows.slug`, data-model.md `shows.city`, data-model.md `shows.country`, data-model.md `shows.venue`, data-model.md `shows.currency`, data-model.md `shows.status`, data-model.md `ticket_types.name`, data-model.md `ticket_types.price_minor`, data-model.md `ticket_types.capacity`, data-model.md `ticket_types.max_per_order` and data-model.md `albums.listen_url`
-- [ ] T037 [P] [US1] Create `apps/api/src/db/migrations/003_subscribers.sql` for subscribers and suppressed emails. Apply data-model.md `subscribers.email_key`, data-model.md `subscribers.status`, data-model.md `subscribers.source`, data-model.md `subscribers.referral_code`, data-model.md `subscribers.referred_by` and data-model.md `suppressed_emails.email_hash`
-- [ ] T038 [P] [US1] Create shared content and sign-up rules in `packages/shared/src/content.ts` and `packages/shared/src/subscribers.ts`
-- [ ] T039 [US1] Implement sale state and content reading in `apps/api/src/content/saleState.ts` and `apps/api/src/content/content.ts`
-- [ ] T040 [US1] Implement `GET /site` and `GET /shows/{slug}` in `apps/api/src/content/routes.ts`
-- [ ] T041 [US1] Implement joining, confirming, unsubscribing and suppression in `apps/api/src/subscribers/subscribers.ts`, with the confirmation email in `apps/api/src/email/templates/confirmSubscriber.ts`
-- [ ] T042 [US1] Implement the three subscriber endpoints with rate limits in `apps/api/src/subscribers/routes.ts`
-- [ ] T043 [P] [US1] Create sample content marked as sample in `scripts/seed.ts`, using the mock-up's albums and shows
+- [x] T036 [P] [US1] Create `apps/api/src/db/migrations/002_content.sql` for shows, ticket types and albums. Apply data-model.md `shows.slug`, data-model.md `shows.city`, data-model.md `shows.country`, data-model.md `shows.venue`, data-model.md `shows.currency`, data-model.md `shows.status`, data-model.md `ticket_types.name`, data-model.md `ticket_types.price_minor`, data-model.md `ticket_types.capacity`, data-model.md `ticket_types.max_per_order` and data-model.md `albums.listen_url`
+- [x] T037 [P] [US1] Create `apps/api/src/db/migrations/003_subscribers.sql` for subscribers and suppressed emails. Apply data-model.md `subscribers.email_key`, data-model.md `subscribers.status`, data-model.md `subscribers.source`, data-model.md `subscribers.referral_code`, data-model.md `subscribers.referred_by` and data-model.md `suppressed_emails.email_hash`
+- [x] T038 [P] [US1] Create shared content and sign-up rules in `packages/shared/src/content.ts` and `packages/shared/src/subscribers.ts`
+- [x] T039 [US1] Implement sale state and content reading in `apps/api/src/content/saleState.ts` and `apps/api/src/content/content.ts`
+- [x] T040 [US1] Implement `GET /site` and `GET /shows/{slug}` in `apps/api/src/content/routes.ts`
+- [x] T041 [US1] Implement joining, confirming, unsubscribing and suppression in `apps/api/src/subscribers/subscribers.ts`, with the confirmation email in `apps/api/src/email/templates/confirmSubscriber.ts`
+- [x] T042 [US1] Implement the three subscriber endpoints with rate limits in `apps/api/src/subscribers/routes.ts`
+- [x] T043 [P] [US1] Create sample content marked as sample in `scripts/seed.ts`, using the mock-up's albums and shows
 - [ ] T044 [US1] Serve the built site with page details and event data from `apps/api/src/http/pageDetails.ts`
-- [ ] T045 [P] [US1] Build the hero, tour, live photo, band story and albums sections in `apps/web/src/components/home/`
-- [ ] T046 [P] [US1] Build the sign-up form in `apps/web/src/components/SignUpForm.tsx`, with unticked consent and campaign source
-- [ ] T047 [P] [US1] Build the email action pages in `apps/web/src/pages/ConfirmPage.tsx` and `apps/web/src/pages/UnsubscribePage.tsx`, each needing a button press
-- [ ] T048 [P] [US1] Build the privacy page in `apps/web/src/pages/PrivacyPage.tsx`, with owner-supplied text clearly marked as missing
-- [ ] T049 [US1] Assemble the homepage in `apps/web/src/pages/HomePage.tsx` and compare it with `mockups/blackout.html` at 320, 390, 768 and 1280 pixels (FR-001)
+- [x] T045 [P] [US1] Build the hero, tour, live photo, band story and albums sections in `apps/web/src/components/home/`
+- [x] T046 [P] [US1] Build the sign-up form in `apps/web/src/components/SignUpForm.tsx`, with unticked consent and campaign source
+- [x] T047 [P] [US1] Build the email action pages in `apps/web/src/pages/ConfirmPage.tsx` and `apps/web/src/pages/UnsubscribePage.tsx`, each needing a button press
+- [x] T048 [P] [US1] Build the privacy page in `apps/web/src/pages/PrivacyPage.tsx`, with owner-supplied text clearly marked as missing
+- [x] T049 [US1] Assemble the homepage in `apps/web/src/pages/HomePage.tsx` and compare it with `mockups/blackout.html` at 320, 390, 768 and 1280 pixels (FR-001)
 
 **Checkpoint**: Quickstart scenario 1 passes. This could launch as a promotional site once the public launch items in the plan are settled.
 
@@ -121,21 +121,21 @@ These need the product owner:
 
 ### Tests first
 
-- [ ] T050 [P] [US3] Write failing sign-in tests in `apps/api/tests/admin/session.test.ts`: same reply for an unknown email and wrong password, rate limit, cookie settings, idle and total expiry, sign-out and disabled admins
-- [ ] T051 [P] [US3] Write a failing access test in `apps/api/tests/admin/access.test.ts` that reads every admin route from `contracts/openapi.yaml` and expects 401 without a session (FR-030)
-- [ ] T052 [P] [US3] Write failing content tests in `apps/api/tests/admin/content.test.ts`: valid and invalid shows, ticket types and albums, refused deletion of items in use, and audit entries (FR-031, FR-034)
-- [ ] T053 [P] [US3] Write failing subscriber data tests in `apps/api/tests/admin/people.test.ts`: active subscribers only, escaped spreadsheet formulas, deletion with suppression, and audit entries (FR-033)
+- [x] T050 [P] [US3] Write failing sign-in tests in `apps/api/tests/admin/session.test.ts`: same reply for an unknown email and wrong password, rate limit, cookie settings, idle and total expiry, sign-out and disabled admins
+- [X] T051 [P] [US3] Write a failing access test in `apps/api/tests/admin/access.test.ts` that reads every admin route from `contracts/openapi.yaml` and expects 401 without a session (FR-030)
+- [X] T052 [P] [US3] Write failing content tests in `apps/api/tests/admin/content.test.ts`: valid and invalid shows, ticket types and albums, refused deletion of items in use, and audit entries (FR-031, FR-034)
+- [X] T053 [P] [US3] Write failing subscriber data tests in `apps/api/tests/admin/people.test.ts`: active subscribers only, escaped spreadsheet formulas, deletion with suppression, and audit entries (FR-033)
 - [ ] T054 [P] [US3] Write a failing browser journey in `tests/e2e/admin-content.spec.ts`: keyboard sign-in, create and publish a show, and session ended state
 
 ### Implementation
 
-- [ ] T055 [P] [US3] Create `apps/api/src/db/migrations/004_admin.sql` for admins, sessions and the audit log. Apply data-model.md `admins.email_key`, data-model.md `admin_sessions.token_hash`, data-model.md `admin_sessions.last_seen_at` and data-model.md `admin_sessions.expires_at`, and block changes to rows covered by data-model.md `audit_log.action`
-- [ ] T056 [US3] Implement password hashing, sessions and the admin check in `apps/api/src/admin/passwords.ts` and `apps/api/src/admin/sessions.ts`, following ADR 0005
-- [ ] T057 [US3] Create the add-an-admin command in `scripts/create-admin.ts`, reading the password from a hidden prompt
-- [ ] T058 [US3] Implement the audit log in `apps/api/src/admin/audit.ts`
-- [ ] T059 [US3] Implement the content editor for shows, ticket types and albums in `apps/api/src/admin/collections.ts`. Also check data-model.md `shows.starts_at_local`, data-model.md `shows.doors_at_local`, data-model.md `shows.time_zone`, data-model.md `shows.general_sale_at` and data-model.md `shows.presale_at`
-- [ ] T060 [US3] Implement subscriber export and personal data deletion in `apps/api/src/admin/people.ts`
-- [ ] T061 [US3] Implement the session, content, people and summary endpoints in `apps/api/src/admin/routes.ts`, with sign-up totals by source in `apps/api/src/admin/summary.ts`
+- [x] T055 [P] [US3] Create `apps/api/src/db/migrations/004_admin.sql` for admins, sessions and the audit log. Apply data-model.md `admins.email_key`, data-model.md `admin_sessions.token_hash`, data-model.md `admin_sessions.last_seen_at` and data-model.md `admin_sessions.expires_at`, and block changes to rows covered by data-model.md `audit_log.action`
+- [x] T056 [US3] Implement password hashing, sessions and the admin check in `apps/api/src/admin/passwords.ts` and `apps/api/src/admin/sessions.ts`, following ADR 0005
+- [x] T057 [US3] Create the add-an-admin command in `scripts/create-admin.ts`, reading the password from a hidden prompt
+- [X] T058 [US3] Implement the audit log in `apps/api/src/admin/audit.ts`
+- [X] T059 [US3] Implement the content editor for shows, ticket types and albums in `apps/api/src/admin/collections.ts`. Also check data-model.md `shows.starts_at_local`, data-model.md `shows.doors_at_local`, data-model.md `shows.time_zone`, data-model.md `shows.general_sale_at` and data-model.md `shows.presale_at`
+- [X] T060 [US3] Implement subscriber export and personal data deletion in `apps/api/src/admin/people.ts`
+- [X] T061 [US3] Implement the session, content, people and summary endpoints in `apps/api/src/admin/routes.ts`, with sign-up totals by source in `apps/api/src/admin/summary.ts`
 - [ ] T062 [P] [US3] Build sign-in and the admin frame in `apps/web/src/admin/SignInPage.tsx` and `apps/web/src/admin/AdminLayout.tsx`, loaded separately from the public site
 - [ ] T063 [P] [US3] Build the dashboard in `apps/web/src/admin/DashboardPage.tsx`
 - [ ] T064 [P] [US3] Build the content lists and forms in `apps/web/src/admin/content/`, with the Admin list states in `contracts/pages.md`
@@ -378,14 +378,14 @@ Within each story: failing tests, database, rules, endpoints, pages, then the ch
 
 Tasks marked [P] under the same heading can run together.
 
-| Phase | Can run together |
-|---|---|
-| US1 | All seven test files. Then the two migrations and shared rules. Then the page sections, sign-up form, email pages and privacy page |
-| US3 part 1 | All five test files. Then sign-in, dashboard, content and people pages |
-| US2 | All seven test tasks. Then the migration, shared rules and payment service. Then ticket choice, order, ticket and terms pages |
-| US3 part 2 | All three test files. Then the check-in and orders pages |
-| US4 | All five test files and the evaluation questions. Then the migration, shared rules and AI service. Then the two pages |
-| US5 to US8 | Each story's test files. Then its public and admin pages |
+| Phase      | Can run together                                                                                                                   |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| US1        | All seven test files. Then the two migrations and shared rules. Then the page sections, sign-up form, email pages and privacy page |
+| US3 part 1 | All five test files. Then sign-in, dashboard, content and people pages                                                             |
+| US2        | All seven test tasks. Then the migration, shared rules and payment service. Then ticket choice, order, ticket and terms pages      |
+| US3 part 2 | All three test files. Then the check-in and orders pages                                                                           |
+| US4        | All five test files and the evaluation questions. Then the migration, shared rules and AI service. Then the two pages              |
+| US5 to US8 | Each story's test files. Then its public and admin pages                                                                           |
 
 After US3 part 1, US4 can be built alongside US2. They share `apps/api/src/admin/collections.ts`, `apps/api/src/admin/routes.ts` and `scripts/seed.ts`, so combine those changes with care.
 
