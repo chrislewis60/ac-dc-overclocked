@@ -7,6 +7,7 @@ export default defineConfig({
       'apps/api/tests/**/*.test.ts',
       'apps/web/tests/**/*.test.tsx',
       'packages/shared/**/*.test.ts',
+      'tests/**/*.test.ts',
     ],
     coverage: {
       reporter: ['text', 'lcov'],

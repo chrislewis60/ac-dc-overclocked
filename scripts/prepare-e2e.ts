@@ -1,10 +1,10 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import Database from 'better-sqlite3';
 import { hashPassword } from '../apps/api/src/admin/passwords.js';
 import { runMigrations } from '../apps/api/src/db/migrate.js';
-import { cleanupE2e } from './cleanup-e2e.js';
+import { seedSampleContent } from '../apps/api/src/content/sampleContent.js';
 
 const dataDirectory = resolve('.data');
 const databaseName = `e2e-${randomUUID()}.sqlite`;
@@ -14,11 +14,18 @@ const adminEmail = 'e2e-admin@example.test';
 const adminPassword = 'e2e-only-password-not-used-outside-tests';
 
 mkdirSync(dataDirectory, { recursive: true });
-cleanupE2e();
+if (existsSync(databasePointer)) {
+  throw new Error(
+    'A browser-test database is already active. Finish that run before starting another.',
+  );
+}
 
 const database = new Database(databasePath);
 try {
   runMigrations(database, resolve('apps/api/src/db/migrations'));
+  if (process.env.AUTOMATION_MODE === 'demo' || process.env.AUTOMATION_MODE === 'visual') {
+    seedSampleContent(database);
+  }
   const passwordHash = await hashPassword(adminPassword);
   database
     .prepare(

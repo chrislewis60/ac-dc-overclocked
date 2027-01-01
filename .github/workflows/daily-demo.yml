@@ -1,0 +1,50 @@
+name: Daily site recording
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-site-recording
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: true
+      AUTOMATION_MODE: demo
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build --workspace @overclocked/shared
+      - run: npm run test:e2e
+      - name: Confirm recording exists
+        shell: pwsh
+        run: |
+          $videos = @(Get-ChildItem test-results -Filter video.webm -Recurse -File)
+          if ($videos.Count -ne 1 -or $videos[0].Length -eq 0) {
+            throw 'The demo did not produce exactly one non-empty WebM recording.'
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-demo-${{ github.run_id }}
+          path: |
+            test-results/**/*.webm
+            test-results/**/*.zip
+            test-results/**/*.md
+          if-no-files-found: warn
+          retention-days: 90

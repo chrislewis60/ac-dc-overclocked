@@ -1,0 +1,12 @@
+{
+  "ci": {
+    "collect": {
+      "url": ["http://127.0.0.1:3000/"],
+      "numberOfRuns": 3,
+      "additive": true,
+      "startServerCommand": "node --import tsx apps/api/src/server.ts",
+      "startServerReadyPattern": "Overclocked API listening",
+      "startServerReadyTimeout": 30000
+    }
+  }
+}

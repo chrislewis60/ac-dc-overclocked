@@ -53,6 +53,41 @@ npm run test:e2e
 The browser-test setup creates and removes a unique synthetic database with a test-only admin;
 it does not use the local `.data/overclocked.sqlite` database.
 
+## GitHub automations
+
+- On pull requests and pushes to `main` or `master`, CI builds the app, runs checks and browser
+  accessibility tests, audits dependencies and saves a Lighthouse report for 30 days. Lighthouse
+  is informational: no performance score is currently enforced.
+- On pull requests, visual comparison renders the base commit and the proposed change on the
+  same Linux runner using synthetic sample content. Review the `visual-comparison` artifact
+  when it fails; intentional visual changes need review as well. A change to the test harness,
+  browser version or seed format can also require investigation.
+- Every day at 03:17 UTC, and on manual request through **Actions → Daily site recording → Run
+  workflow**, the demo records the public homepage, tour, band, albums and sample mailing-list
+  interaction. Download the WebM from that run's `site-demo` artifact. It is retained for up to
+  90 days, subject to repository settings. Scheduled runs can be delayed or disabled by GitHub.
+  The recording uses a fresh synthetic database and a mocked sign-up; it does not show real
+  ticket purchasing, which is not yet implemented.
+- Dependabot proposes weekly npm and GitHub Actions updates. Review and test its pull requests;
+  they are not merged automatically.
+
+To make a recording or Lighthouse report locally, close any active browser-test run first:
+
+```powershell
+npm run build --workspace @overclocked/shared
+$env:AUTOMATION_MODE = 'demo'
+npm run test:e2e
+Remove-Item Env:\AUTOMATION_MODE
+npm run build
+npm run lighthouse
+```
+
+The recording is under `test-results`; Lighthouse reports are under `.lighthouseci`. Both
+commands use synthetic sample content and fake integrations. Do not copy `.env` or private data
+into workflow artifacts. If an interrupted test leaves `.data/e2e-current`, first confirm that no
+test is running; inspect the named test database before removing that pointer and its matching
+database files. Never remove the normal local database.
+
 ## Scenarios
 
 Rules and field details are in the [data model](data-model.md), [API contract](contracts/openapi.yaml), [chat contract](contracts/chat.md) and [page contract](contracts/pages.md).

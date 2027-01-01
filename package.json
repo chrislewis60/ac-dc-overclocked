@@ -13,12 +13,13 @@
   ],
   "scripts": {
     "dev": "concurrently -k -n api,web -c red,cyan \"npm run dev --workspace @overclocked/api\" \"npm run dev --workspace @overclocked/web\"",
-    "build": "npm run build --workspace @overclocked/web && npm run build --workspace @overclocked/api",
+    "build": "npm run build --workspace @overclocked/shared && npm run build --workspace @overclocked/web && npm run build --workspace @overclocked/api",
     "typecheck": "tsc --build",
     "lint": "eslint .",
     "format:check": "prettier --check \"apps/**/*.{ts,tsx,css,json}\" \"packages/**/*.{ts,json}\" \"scripts/**/*.{mjs,ts}\" \"tests/**/*.ts\" \"*.{json,js,ts}\"",
     "test": "vitest run",
     "test:e2e": "node --import tsx scripts/run-e2e.ts",
+    "lighthouse": "node --import tsx scripts/run-lighthouse.ts",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
     "env:init": "node scripts/create-local-env.mjs",
     "db:migrate": "node --env-file-if-exists=.env --import tsx apps/api/src/db/cli-migrate.ts",
@@ -29,6 +30,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
+    "@lhci/cli": "^0.18.0",
     "@playwright/test": "^1.66.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
