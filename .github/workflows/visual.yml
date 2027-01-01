@@ -56,7 +56,7 @@ jobs:
         run: Copy-Item .visual-base\tests\e2e\visual.spec.ts-snapshots tests\e2e\ -Recurse
       - name: Compare pull request
         run: npm run test:e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: visual-comparison

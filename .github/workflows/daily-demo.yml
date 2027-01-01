@@ -38,7 +38,7 @@ jobs:
           if ($videos.Count -ne 1 -or $videos[0].Length -eq 0) {
             throw 'The demo did not produce exactly one non-empty WebM recording.'
           }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: site-demo-${{ github.run_id }}
